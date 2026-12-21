@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Edit that file, then knit. -->
 
-## virustotal: R Client for the VirusTotal API v3
+# virustotal: R Client for the VirusTotal API v3
 
 [![R-CMD-check](https://github.com/themains/virustotal/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/themains/virustotal/actions/workflows/R-CMD-check.yml)
 [![lint](https://github.com/themains/virustotal/actions/workflows/lint.yml/badge.svg)](https://github.com/themains/virustotal/actions/workflows/lint.yml)
