@@ -1,4 +1,5 @@
 [codespell]
 builtin = clear,rare,en-GB_to_en-US
-skip = *.pdf,*.png,*.jpg,*.jpeg,*.gif,*.csv,*.tsv,*.json,*.geojson,*.graphml,*.ipynb,*.html,*.svg,*.bib,*.bbl,*.lock,*.parquet,*.rda,*.rds,*.RData,*.dta,*.xlsx,*.xml,*.min.js,*.map,*.log,*.aux,./inst/WORDLIST
-ignore-words-list = analyse,behaviour,behaviours,mitre
+skip = *.pdf,*.png,*.jpg,*.jpeg,*.gif,*.csv,*.tsv,*.json,*.geojson,*.graphml,*.ipynb,*.html,*.svg,*.bib,*.bbl,*.lock,*.parquet,*.rda,*.rds,*.RData,*.dta,*.xlsx,*.xml,*.min.js,*.map,*.log,*.aux,./inst/WORDLIST,./docs,./*.Rcheck
+ignore-words-list = mitre
+ignore-regex = /analyse\b|file_behaviours/|/behaviour(_summary|_mitre_trees|s)\b|file-all-behaviours-summary|get_file_relationships\(hash, "behaviours"\)
