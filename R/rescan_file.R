@@ -23,7 +23,5 @@
 rescan_file <- function(hash = NULL, ...) {
   validate_hash(hash)
 
-  res <- vt_post(path = paste0("files/", hash, "/analyse"), ...)
-
-  res
+  vt_post(path = paste0("files/", hash, "/analyse"), ...)
 }

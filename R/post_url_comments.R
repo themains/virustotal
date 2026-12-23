@@ -31,10 +31,8 @@ post_url_comments <- function(url_id = NULL, comment = NULL, ...) {
     type = "comment",
     attributes = list(text = comment)
   ))
-  res <- vt_post(
+  vt_post(
     path = paste0("urls/", url_id, "/comments"),
     body = comment_body, ...
   )
-
-  res
 }

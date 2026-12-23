@@ -54,21 +54,21 @@ vt_base_url <- "https://www.virustotal.com/api/v3"
 #' @return An \code{httr2} request.
 #' @keywords internal
 vt_request <- function(path, key = vt_key()) {
-  req <- request(vt_base_url)
-  req <- req_url_path(req, url_parse(vt_base_url)$path, path)
-  req <- req_headers_redacted(req, `x-apikey` = key)
+  http_request <- request(vt_base_url)
+  http_request <- req_url_path(http_request, url_parse(vt_base_url)$path, path)
+  http_request <- req_headers_redacted(http_request, `x-apikey` = key)
   # curl forwards custom headers on redirects. Only binary GETs follow a signed link.
-  req <- httr2::req_options(req, followlocation = FALSE)
-  req <- req_user_agent(req, paste0(
+  http_request <- httr2::req_options(http_request, followlocation = FALSE)
+  http_request <- req_user_agent(http_request, paste0(
     "virustotal-r/", packageVersion("virustotal"),
     " (https://github.com/themains/virustotal)"
   ))
-  req <- req_timeout(req, getOption("virustotal.timeout", 60))
+  http_request <- req_timeout(http_request, getOption("virustotal.timeout", 60))
   # Status handling stays ours: virustotal_check() turns failures into the
   # package's condition classes, so httr2's own conversion is switched off.
   # req_retry() still honors 429/503 and Retry-After before we ever see the
   # response; its transience logic is independent of is_error.
-  req <- req_error(req, is_error = function(resp) FALSE)
+  http_request <- req_error(http_request, is_error = function(response) FALSE)
   max_retry_wait <- getOption("virustotal.max_retry_wait", 60)
   if (!test_number(max_retry_wait, lower = 0, finite = TRUE)) {
     stop(virustotal_validation_error(
@@ -76,57 +76,57 @@ vt_request <- function(path, key = vt_key()) {
       parameter = "virustotal.max_retry_wait", value = max_retry_wait
     ))
   }
-  req <- req_retry(
-    req,
+  http_request <- req_retry(
+    http_request,
     max_tries = getOption("virustotal.max_tries", 3),
     retry_on_failure = FALSE,
     # Retry-After is the server's number and can be an hour. Honor it, but
     # cap it: blocking an interactive session for 3600s to avoid raising a
     # rate-limit error the caller can already handle is not a good trade.
-    after = function(resp) {
-      ra <- suppressWarnings(resp_retry_after(resp))
-      if (is.na(ra) || !is.finite(ra)) return(NA_real_)
-      max(0, min(ra, max_retry_wait))
+    after = function(response) {
+      retry_delay <- suppressWarnings(resp_retry_after(response))
+      if (is.na(retry_delay) || !is.finite(retry_delay)) return(NA_real_)
+      max(0, min(retry_delay, max_retry_wait))
     }
   )
-  req
+  http_request
 }
 
 vt_redirect_status <- c(301L, 302L, 303L, 307L, 308L)
 
-vt_perform <- function(req, allow_redirect = FALSE) {
-  authenticated <- !is.null(req$headers[["x-apikey"]])
+vt_perform <- function(http_request, allow_redirect = FALSE) {
+  authenticated <- !is.null(http_request$headers[["x-apikey"]])
   # httr2's token bucket allows a fifth request after 15 seconds. Use the
   # same rolling window for initial requests, retries and quota reporting.
   if (authenticated) {
     while ((delay <- quota_delay()) > 0) quota_sleep(delay)
   }
   attempts <- 0L
-  max_tries <- req$policies$retry_max_tries %||% 1
-  retry_after <- req$policies$retry_after %||% resp_retry_after
-  req <- req_retry(
-    req,
+  max_tries <- http_request$policies$retry_max_tries %||% 1
+  retry_after <- http_request$policies$retry_after %||% resp_retry_after
+  http_request <- req_retry(
+    http_request,
     max_tries = max_tries,
-    after = function(resp) {
-      delay <- retry_after(resp)
+    after = function(response) {
+      delay <- retry_after(response)
       # httr2 also calls this on the last attempt, when no retry will occur.
       if (!authenticated || attempts >= max_tries) return(delay)
       wait <- quota_delay()
       if (wait == 0) return(delay)
       max(wait, delay, na.rm = TRUE)
     },
-    is_transient = function(resp) {
+    is_transient = function(response) {
       if (authenticated) record_request()
       attempts <<- attempts + 1L
-      resp_status(resp) %in% c(429, 503)
+      resp_status(response) %in% c(429, 503)
     }
   )
   # A transport failure (DNS, refused connection, timeout) is raised by httr2
   # as httr2_failure before any status handling runs. Re-raise it in the
   # package's own hierarchy so tryCatch(virustotal_error = ) means what the
   # documentation says it means.
-  resp <- tryCatch(
-    req_perform(req),
+  response <- tryCatch(
+    req_perform(http_request),
     httr2_failure = function(cnd) {
       stop(virustotal_error(
         message = paste("Could not reach VirusTotal:", conditionMessage(cnd))
@@ -135,38 +135,38 @@ vt_perform <- function(req, allow_redirect = FALSE) {
   )
   # Mocked responses bypass the retry callback but still need one log entry.
   if (authenticated && attempts == 0L) record_request()
-  if (allow_redirect && resp_status(resp) %in% vt_redirect_status) return(resp)
-  virustotal_check(resp)
-  resp
+  if (allow_redirect && resp_status(response) %in% vt_redirect_status) return(response)
+  virustotal_check(response)
+  response
 }
 
 # resp_body_string() aborts on a zero-length body, and fromJSON() aborts on
 # anything that is not JSON -- both as raw httr2/jsonlite conditions carrying
 # no status code. A 200 interstitial from a CDN during an incident is the
 # realistic case.
-vt_body_json <- function(resp) {
-  # Force before the tryCatch below. Callers pass vt_perform(req), so `resp`
+vt_body_json <- function(response) {
+  # Force before the tryCatch below. Callers pass vt_perform(http_request), so `response`
   # arrives as a promise: forcing it inside the tryCatch let that handler
   # swallow the virustotal_* condition the request itself raised, and the
-  # next use of `resp` re-forced the promise and fired a second request.
-  force(resp)
-  txt <- tryCatch(resp_body_string(resp), error = function(e) "")
-  if (!nzchar(trimws(txt))) {
+  # next use of `response` re-forced the promise and fired a second request.
+  force(response)
+  response_text <- tryCatch(resp_body_string(response), error = function(e) "")
+  if (!nzchar(trimws(response_text))) {
     stop(virustotal_error(
       message = "VirusTotal returned an empty response body.",
-      status_code = resp_status(resp),
-      response = resp
+      status_code = resp_status(response),
+      response = response
     ))
   }
   tryCatch(
-    fromJSON(txt, simplifyVector = FALSE),
+    fromJSON(response_text, simplifyVector = FALSE),
     error = function(e) {
       stop(virustotal_error(
         message = paste(
           "VirusTotal returned a body that is not JSON:", conditionMessage(e)
         ),
-        status_code = resp_status(resp),
-        response = resp
+        status_code = resp_status(response),
+        response = response
       ))
     }
   )
@@ -176,12 +176,16 @@ vt_body_json <- function(resp) {
 # dropping it turns a typo -- get_file_comments(hash, cursors = "x") -- into a
 # caller that paginates page one forever.
 warn_ignored_dots <- function(...) {
-  n <- ...length()
-  if (n == 0) return(invisible(NULL))
-  nms <- ...names()
-  nms <- if (is.null(nms)) rep("<unnamed>", n) else ifelse(nzchar(nms), nms, "<unnamed>")
+  argument_count <- ...length()
+  if (argument_count == 0) return(invisible(NULL))
+  argument_names <- ...names()
+  if (is.null(argument_names)) {
+    argument_names <- rep("<unnamed>", argument_count)
+  } else {
+    argument_names[!nzchar(argument_names)] <- "<unnamed>"
+  }
   warning(
-    "Ignoring argument(s): ", paste(nms, collapse = ", "),
+    "Ignoring argument(s): ", paste(argument_names, collapse = ", "),
     ". Requests are configured with options(virustotal.*); see ?virustotal.",
     call. = FALSE
   )
@@ -204,9 +208,9 @@ warn_ignored_dots <- function(...) {
 
 vt_get <- function(path, query = list(), key = vt_key(), ...) {
   warn_ignored_dots(...)
-  req <- vt_request(path, key)
-  if (length(query)) req <- req_url_query(req, !!!query)
-  vt_body_json(vt_perform(req))
+  http_request <- vt_request(path, key)
+  if (length(query)) http_request <- req_url_query(http_request, !!!query)
+  vt_body_json(vt_perform(http_request))
 }
 
 
@@ -230,15 +234,15 @@ vt_get <- function(path, query = list(), key = vt_key(), ...) {
 vt_post <- function(path, body = NULL, query = list(), key = vt_key(),
                     encode = "json", ...) {
   warn_ignored_dots(...)
-  req <- vt_request(path, key)
-  if (length(query)) req <- req_url_query(req, !!!query)
-  req <- if (is.null(body)) {
-    req_method(req, "POST")
+  http_request <- vt_request(path, key)
+  if (length(query)) http_request <- req_url_query(http_request, !!!query)
+  http_request <- if (is.null(body)) {
+    req_method(http_request, "POST")
   } else {
     switch(encode,
-      json = req_body_json(req, body),
-      form = req_body_form(req, !!!body),
-      multipart = req_body_multipart(req, !!!body),
+      json = req_body_json(http_request, body),
+      form = req_body_form(http_request, !!!body),
+      multipart = req_body_multipart(http_request, !!!body),
       stop(virustotal_validation_error(
         message = "encode must be one of 'json', 'form', 'multipart'",
         parameter = "encode",
@@ -246,7 +250,7 @@ vt_post <- function(path, body = NULL, query = list(), key = vt_key(),
       ))
     )
   }
-  vt_body_json(vt_perform(req))
+  vt_body_json(vt_perform(http_request))
 }
 
 #' GET a binary body from the V3 API
@@ -261,15 +265,15 @@ vt_post <- function(path, body = NULL, query = list(), key = vt_key(),
 #' @keywords internal
 vt_get_raw <- function(path, key = vt_key(), ...) {
   warn_ignored_dots(...)
-  req <- vt_request(path, key)
+  http_request <- vt_request(path, key)
   for (hop in 0:10) {
-    resp <- vt_perform(req, allow_redirect = hop < 10)
-    if (!resp_status(resp) %in% vt_redirect_status) return(resp_body_raw(resp))
+    response <- vt_perform(http_request, allow_redirect = hop < 10)
+    if (!resp_status(response) %in% vt_redirect_status) return(resp_body_raw(response))
 
-    location <- resp_header(resp, "Location")
+    location <- resp_header(response, "Location")
     target <- if (test_string(location, min.chars = 1)) {
       tryCatch(
-        curl::curl_parse_url(location, baseurl = req$url, decode = FALSE, params = FALSE),
+        curl::curl_parse_url(location, baseurl = http_request$url, decode = FALSE, params = FALSE),
         error = function(e) NULL
       )
     }
@@ -277,8 +281,8 @@ vt_get_raw <- function(path, key = vt_key(), ...) {
       stop(virustotal_error("VirusTotal returned an invalid HTTPS download location."))
     }
     # The signed URL authorizes the download, including on subsequent redirects.
-    req <- httr2::req_headers(req, `x-apikey` = NULL)
-    req <- httr2::req_url(req, target$url)
+    http_request <- httr2::req_headers(http_request, `x-apikey` = NULL)
+    http_request <- httr2::req_url(http_request, target$url)
   }
 }
 
@@ -286,19 +290,19 @@ vt_get_raw <- function(path, key = vt_key(), ...) {
 #'
 #' Enhanced error checking with structured error classes
 #'
-#' @param resp An \code{httr2} response object
+#' @param response An \code{httr2} response object
 #' @return Invisible NULL on success, throws structured errors on failure
 #' @family error handling
 #' @keywords internal
 
-virustotal_check <- function(resp) {
-  status <- resp_status(resp)
+virustotal_check <- function(response) {
+  status <- resp_status(response)
 
   # 204 was the v2 API's out-of-quota signal; v3 uses 429. No v3 endpoint
   # this package calls returns 204, so keeping the branch is harmless and
   # protects anyone still probing v2 behavior. Revisit for removal.
   if (status == 204 || status == 429) {
-    retry_after <- suppressWarnings(resp_retry_after(resp))
+    retry_after <- suppressWarnings(resp_retry_after(response))
     if (is.na(retry_after) || !is.finite(retry_after)) retry_after <- 60
     retry_after <- max(0, retry_after)
     stop(virustotal_rate_limit_error(
@@ -315,14 +319,14 @@ virustotal_check <- function(resp) {
     } else {
       "Authentication failed. Please check your API key."
     }
-    stop(virustotal_auth_error(message, status_code = status, response = resp))
+    stop(virustotal_auth_error(message, status_code = status, response = response))
   }
 
   if (status == 404) {
     stop(virustotal_error(
       message = "Resource not found.",
       status_code = status,
-      response = resp
+      response = response
     ))
   }
 
@@ -330,14 +334,14 @@ virustotal_check <- function(resp) {
     stop(virustotal_error(
       message = paste("VirusTotal server error:", status),
       status_code = status,
-      response = resp
+      response = response
     ))
   }
 
   stop(virustotal_error(
     message = paste("HTTP request failed with status", status),
     status_code = status,
-    response = resp
+    response = response
   ))
 }
 

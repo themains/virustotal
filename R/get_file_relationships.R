@@ -28,10 +28,8 @@ get_file_relationships <- function(hash = NULL, relationship = NULL,
   validate_hash(hash)
   validate_relationship(relationship)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("files/", hash, "/relationships/", relationship),
     query = page_query(limit, cursor), ...
   )
-
-  res
 }

@@ -31,7 +31,7 @@ rescan_url <- function(url_id = NULL, ...) {
   url_id <- vt_url_id(trimws(url_id))
 
   path <- paste0("urls/", url_id, "/analyse")
-  res <- vt_post(path = path, ...)
+  response <- vt_post(path = path, ...)
 
-  structure(res, class = c("virustotal_response", "list"))
+  structure(response, class = c("virustotal_response", "list"))
 }

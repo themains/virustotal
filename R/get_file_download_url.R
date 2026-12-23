@@ -20,7 +20,5 @@
 get_file_download_url <- function(hash = NULL, ...) {
   validate_hash(hash)
 
-  res <- vt_get(path = paste0("files/", hash, "/download_url"), ...)
-
-  res
+  vt_get(path = paste0("files/", hash, "/download_url"), ...)
 }

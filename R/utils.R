@@ -9,12 +9,12 @@
 NULL
 
 assert_url_input <- function(input) {
-  arg <- deparse(substitute(input))
-  assert_character(input, len = 1, any.missing = FALSE, min.chars = 1, .var.name = arg)
+  argument_name <- deparse(substitute(input))
+  assert_character(input, len = 1, any.missing = FALSE, min.chars = 1, .var.name = argument_name)
   if (!nzchar(trimws(input, whitespace = "[\\h\\v]"))) {
     stop(virustotal_validation_error(
-      message = paste(arg, "must not be blank"),
-      parameter = arg,
+      message = paste(argument_name, "must not be blank"),
+      parameter = argument_name,
       value = input
     ))
   }

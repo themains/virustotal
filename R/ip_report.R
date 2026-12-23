@@ -26,7 +26,5 @@
 ip_report <- function(ip = NULL, ..., key = vt_key()) {
   ip <- sanitize_ip(ip)
 
-  res <- vt_get(path = paste0("ip_addresses/", ip), key = key, ...)
-
-  res
+  vt_get(path = paste0("ip_addresses/", ip), key = key, ...)
 }

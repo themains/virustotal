@@ -28,10 +28,8 @@ post_file_votes <- function(hash = NULL, verdict = NULL, ...) {
     type = "vote",
     attributes = list(verdict = verdict)
   ))
-  res <- vt_post(
+  vt_post(
     path = paste0("files/", hash, "/votes"),
     body = vote_body, ...
   )
-
-  res
 }

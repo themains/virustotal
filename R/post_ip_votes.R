@@ -30,10 +30,8 @@ post_ip_votes <- function(ip = NULL, verdict = NULL, ...) {
     )
   )
 
-  res <- vt_post(
+  vt_post(
     path = paste0("ip_addresses/", ip, "/votes"),
     body = vote_body, ...
   )
-
-  res
 }

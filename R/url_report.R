@@ -31,7 +31,5 @@ url_report <- function(url_id = NULL, ...) {
 
   url_id <- vt_url_id(url_id)
 
-  res <- vt_get(path = paste0("urls/", url_id), ...)
-
-  res
+  vt_get(path = paste0("urls/", url_id), ...)
 }

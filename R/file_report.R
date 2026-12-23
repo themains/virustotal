@@ -35,10 +35,9 @@ file_report <- function(hash = NULL, ..., key = vt_key()) {
 
   tryCatch(
     {
-      res <- vt_get(path = paste0("files/", hash), key = key, ...)
+      response <- vt_get(path = paste0("files/", hash), key = key, ...)
 
-      # Return structured response
-      virustotal_file_report(res)
+      virustotal_file_report(response)
     },
     error = function(e) {
       if (!inherits(e, "virustotal_error")) {

@@ -4,10 +4,10 @@
 \alias{virustotal_check}
 \title{Request Response Verification}
 \usage{
-virustotal_check(resp)
+virustotal_check(response)
 }
 \arguments{
-\item{resp}{An \code{httr2} response object}
+\item{response}{An \code{httr2} response object}
 }
 \value{
 Invisible NULL on success, throws structured errors on failure

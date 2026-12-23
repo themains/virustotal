@@ -58,10 +58,9 @@ domain_report <- function(domain = NULL, ..., key = vt_key()) {
 
   tryCatch(
     {
-      res <- vt_get(path = paste0("domains/", domain), key = key, ...)
+      response <- vt_get(path = paste0("domains/", domain), key = key, ...)
 
-      # Return structured response
-      virustotal_domain_report(res)
+      virustotal_domain_report(response)
     },
     error = function(e) {
       if (!inherits(e, "virustotal_error")) {

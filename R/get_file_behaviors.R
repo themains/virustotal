@@ -27,11 +27,9 @@
 get_file_behaviors <- function(hash = NULL, limit = NULL, cursor = NULL, ...) {
   validate_hash(hash)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("files/", hash, "/behaviours"),
     query = page_query(limit, cursor),
     ...
   )
-
-  res
 }

@@ -22,7 +22,5 @@
 get_analysis <- function(id = NULL, ...) {
   assert_character(id, len = 1, any.missing = FALSE, min.chars = 1)
 
-  res <- vt_get(path = paste0("analyses/", id), ...)
-
-  res
+  vt_get(path = paste0("analyses/", id), ...)
 }

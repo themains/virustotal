@@ -28,10 +28,8 @@ post_ip_comments <- function(ip = NULL, comment = NULL, ...) {
     )
   )
 
-  res <- vt_post(
+  vt_post(
     path = paste0("ip_addresses/", ip, "/comments"),
     body = comment_body, ...
   )
-
-  res
 }

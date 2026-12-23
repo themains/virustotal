@@ -24,10 +24,8 @@ get_url_comments <- function(url_id = NULL, limit = NULL, cursor = NULL, ...) {
 
   url_id <- vt_url_id(url_id)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("urls/", url_id, "/comments"),
     query = page_query(limit, cursor), ...
   )
-
-  res
 }

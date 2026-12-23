@@ -29,10 +29,8 @@ post_file_comments <- function(hash = NULL, comment = NULL, ...) {
     type = "comment",
     attributes = list(text = comment)
   ))
-  res <- vt_post(
+  vt_post(
     path = paste0("files/", hash, "/comments"),
     body = comment_body, ...
   )
-
-  res
 }

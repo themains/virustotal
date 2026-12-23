@@ -29,10 +29,8 @@ post_url_votes <- function(url_id = NULL, verdict = NULL, ...) {
     type = "vote",
     attributes = list(verdict = verdict)
   ))
-  res <- vt_post(
+  vt_post(
     path = paste0("urls/", url_id, "/votes"),
     body = vote_body, ...
   )
-
-  res
 }

@@ -22,10 +22,8 @@
 get_ip_votes <- function(ip = NULL, limit = NULL, cursor = NULL, ...) {
   ip <- sanitize_ip(ip)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("ip_addresses/", ip, "/votes"),
     query = page_query(limit, cursor), ...
   )
-
-  res
 }

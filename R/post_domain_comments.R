@@ -28,10 +28,8 @@ post_domain_comments <- function(domain = NULL, comment = NULL, ...) {
     )
   )
 
-  res <- vt_post(
+  vt_post(
     path = paste0("domains/", domain, "/comments"),
     body = comment_body, ...
   )
-
-  res
 }

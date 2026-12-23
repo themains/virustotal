@@ -31,10 +31,8 @@ post_domain_votes <- function(domain = NULL, verdict = NULL, ...) {
     )
   )
 
-  res <- vt_post(
+  vt_post(
     path = paste0("domains/", domain, "/votes"),
     body = vote_body, ...
   )
-
-  res
 }

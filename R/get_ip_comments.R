@@ -21,10 +21,8 @@
 get_ip_comments <- function(ip = NULL, limit = NULL, cursor = NULL, ...) {
   ip <- sanitize_ip(ip)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("ip_addresses/", ip, "/comments"),
     query = page_query(limit, cursor), ...
   )
-
-  res
 }

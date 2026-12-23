@@ -28,8 +28,8 @@
 rescan_ip <- function(ip = NULL, ...) {
   ip <- sanitize_ip(ip)
 
-  res <- vt_post(path = paste0("ip_addresses/", ip, "/analyse"), ...)
+  response <- vt_post(path = paste0("ip_addresses/", ip, "/analyse"), ...)
 
   # Return structured response
-  structure(res, class = c("virustotal_response", "list"))
+  structure(response, class = c("virustotal_response", "list"))
 }

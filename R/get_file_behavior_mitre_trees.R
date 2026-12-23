@@ -23,10 +23,8 @@
 get_file_behavior_mitre_trees <- function(hash = NULL, ...) {
   validate_hash(hash)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("files/", hash, "/behaviour_mitre_trees"),
     ...
   )
-
-  res
 }

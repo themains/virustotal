@@ -46,9 +46,9 @@ scan_file <- function(file_path, ...) {
       if (file_size > 32 * 1024^2) {
         upload <- get_file_upload_url(...)
         url <- if (is.list(upload)) upload$data else NULL
-        res <- vt_upload_file(file_path, url, ...)
+        response <- vt_upload_file(file_path, url, ...)
       } else {
-        res <- vt_post(
+        response <- vt_post(
           path = "files",
           body = list(file = form_file(file_path)),
           encode = "multipart",
@@ -56,8 +56,7 @@ scan_file <- function(file_path, ...) {
         )
       }
 
-      # Return structured response
-      virustotal_file_scan(res)
+      virustotal_file_scan(response)
     },
     error = function(e) {
       if (!inherits(e, "virustotal_error")) {
@@ -92,8 +91,8 @@ vt_upload_file <- function(file_path, url, key = vt_key(), ...) {
     stop(virustotal_error("The upload URL must use the VirusTotal API origin."))
   }
 
-  req <- httr2::req_url(vt_request("files", key), url)
-  req <- req_body_multipart(req, file = form_file(file_path))
-  req <- req_retry(req, max_tries = 1)
-  vt_body_json(vt_perform(req))
+  http_request <- httr2::req_url(vt_request("files", key), url)
+  http_request <- req_body_multipart(http_request, file = form_file(file_path))
+  http_request <- req_retry(http_request, max_tries = 1)
+  vt_body_json(vt_perform(http_request))
 }

@@ -25,8 +25,8 @@
 rescan_domain <- function(domain = NULL, ...) {
   domain <- sanitize_domain(domain)
 
-  res <- vt_post(path = paste0("domains/", domain, "/analyse"), ...)
+  response <- vt_post(path = paste0("domains/", domain, "/analyse"), ...)
 
   # Return structured response
-  structure(res, class = c("virustotal_response", "list"))
+  structure(response, class = c("virustotal_response", "list"))
 }

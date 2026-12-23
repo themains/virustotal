@@ -23,7 +23,5 @@
 get_file_behavior_summary <- function(hash = NULL, ...) {
   validate_hash(hash)
 
-  res <- vt_get(path = paste0("files/", hash, "/behaviour_summary"), ...)
-
-  res
+  vt_get(path = paste0("files/", hash, "/behaviour_summary"), ...)
 }

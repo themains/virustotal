@@ -23,10 +23,8 @@
 scan_url <- function(url = NULL, ...) {
   assert_url_input(url)
 
-  res <- vt_post(
+  vt_post(
     path = "urls", body = list(url = url),
     encode = "form", ...
   )
-
-  res
 }

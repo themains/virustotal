@@ -23,9 +23,7 @@
 get_behavior_report <- function(sandbox_id = NULL, ...) {
   assert_character(sandbox_id, len = 1, any.missing = FALSE, min.chars = 1)
 
-  res <- vt_get(path = behavior_report_path(sandbox_id), ...)
-
-  res
+  vt_get(path = behavior_report_path(sandbox_id), ...)
 }
 
 # VirusTotal uses British spelling in its API paths.

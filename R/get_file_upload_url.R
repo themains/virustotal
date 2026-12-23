@@ -20,7 +20,5 @@
 #' get_file_upload_url()
 #' }
 get_file_upload_url <- function(...) {
-  res <- vt_get(path = "files/upload_url", ...)
-
-  res
+  vt_get(path = "files/upload_url", ...)
 }

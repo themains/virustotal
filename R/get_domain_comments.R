@@ -25,10 +25,8 @@
 get_domain_comments <- function(domain = NULL, limit = NULL, cursor = NULL, ...) {
   domain <- sanitize_domain(domain)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("domains/", domain, "/comments"),
     query = page_query(limit, cursor), ...
   )
-
-  res
 }

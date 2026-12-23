@@ -26,10 +26,8 @@ get_domain_relationship <- function(domain = NULL, relationship = "subdomains",
   domain <- sanitize_domain(domain)
   validate_relationship(relationship)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("domains/", domain, "/relationships/", relationship),
     query = page_query(limit, cursor), ...
   )
-
-  res
 }

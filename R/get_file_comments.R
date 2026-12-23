@@ -22,10 +22,8 @@
 get_file_comments <- function(hash = NULL, limit = NULL, cursor = NULL, ...) {
   validate_hash(hash)
 
-  res <- vt_get(
+  vt_get(
     path = paste0("files/", hash, "/comments"),
     query = page_query(limit, cursor), ...
   )
-
-  res
 }
