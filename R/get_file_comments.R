@@ -1,11 +1,13 @@
 #' Retrieve comments for a file
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256)
-#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
+#' @param limit Page size (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
-#' @return list containing file comments
+#' @inheritParams pagination
+#' @return A response list or, with `simplify = TRUE`, a data frame.
+#'   See [pagination] for row limits and resuming.
 #'
 #' @export
 #'
@@ -19,11 +21,12 @@
 #'
 #' get_file_comments(hash = '99017f6eebbac24f351415dd410d522d')
 #' }
-get_file_comments <- function(hash = NULL, limit = NULL, cursor = NULL, ...) {
+get_file_comments <- function(hash = NULL, limit = NULL, cursor = NULL, ...,
+                              max_results = NULL, simplify = FALSE) {
   validate_hash(hash)
 
-  vt_get(
+  collect_pages(
     path = paste0("files/", hash, "/comments"),
-    query = page_query(limit, cursor), ...
+    kind = "comments", limit, cursor, max_results, simplify, ...
   )
 }

@@ -229,3 +229,7 @@ summary.virustotal_response <- function(object, ...) {
 
   invisible(object)
 }
+
+virustotal_url_report <- function(data) {
+  structure(data, class = c("virustotal_url_report", "virustotal_response", "list"))
+}

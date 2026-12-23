@@ -2,12 +2,13 @@
 #'
 #'
 #' @inheritParams domain_report
-#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
+#' @param limit Page size (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
-#' @return list containing domain comment data including comment text, authors, dates,
-#' and any associated metadata from the VirusTotal v3.0 API
+#' @inheritParams pagination
+#' @return A response list or, with `simplify = TRUE`, a data frame.
+#'   See [pagination] for row limits and resuming.
 #'
 #' @export
 #'
@@ -22,11 +23,12 @@
 #' get_domain_comments("http://www.google.com")
 #' get_domain_comments("https://www.example.com") # Domain not found
 #' }
-get_domain_comments <- function(domain = NULL, limit = NULL, cursor = NULL, ...) {
+get_domain_comments <- function(domain = NULL, limit = NULL, cursor = NULL, ...,
+                                max_results = NULL, simplify = FALSE) {
   domain <- sanitize_domain(domain)
 
-  vt_get(
+  collect_pages(
     path = paste0("domains/", domain, "/comments"),
-    query = page_query(limit, cursor), ...
+    kind = "comments", limit, cursor, max_results, simplify, ...
   )
 }

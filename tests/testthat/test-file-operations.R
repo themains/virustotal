@@ -154,7 +154,7 @@ test_that("behavior artifact endpoints return raw bodies", {
 
 test_that("binary downloads follow signed HTTPS locations without the API key", {
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = strrep("a", 64)))
-  signed <- "https://storage.example.com/file?sig=a%2Fb&part=1&part=2"
+  signed <- "https://storage.example.com/p%2Fath?sig=a%2Fb&k=+&part=1&part=2"
   payload <- charToRaw("sample fixture")
   calls <- list()
   reset_rate_limit()

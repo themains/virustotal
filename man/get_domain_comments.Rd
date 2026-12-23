@@ -4,21 +4,34 @@
 \alias{get_domain_comments}
 \title{Retrieve comments for an Internet domain}
 \usage{
-get_domain_comments(domain = NULL, limit = NULL, cursor = NULL, ...)
+get_domain_comments(
+  domain = NULL,
+  limit = NULL,
+  cursor = NULL,
+  ...,
+  max_results = NULL,
+  simplify = FALSE
+)
 }
 \arguments{
 \item{domain}{Hostname or HTTP(S) URL. The full hostname, including any subdomain,
 identifies the VirusTotal domain object.}
 
-\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
+\item{limit}{Page size (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
+
+\item{max_results}{Positive total row limit, \code{Inf} for all, or NULL for one page.}
+
+\item{simplify}{Return a data frame. Comments include text and votes,
+votes include verdicts, relationships include object IDs and types,
+and sandbox reports retain nested attributes in a list column.}
 }
 \value{
-list containing domain comment data including comment text, authors, dates,
-and any associated metadata from the VirusTotal v3.0 API
+A response list or, with \code{simplify = TRUE}, a data frame.
+See \link{pagination} for row limits and resuming.
 }
 \description{
 Retrieve comments for an Internet domain

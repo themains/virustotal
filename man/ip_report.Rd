@@ -4,7 +4,7 @@
 \alias{ip_report}
 \title{Get IP Address Report}
 \usage{
-ip_report(ip = NULL, ..., key = vt_key())
+ip_report(ip = NULL, ..., key = vt_key(), cache = NULL, refresh = FALSE)
 }
 \arguments{
 \item{ip}{a valid IPv4 or IPv6 address. Required.}
@@ -12,14 +12,26 @@ ip_report(ip = NULL, ..., key = vt_key())
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 
 \item{key}{API key for this request. Defaults to the configured key.}
+
+\item{cache}{Optional cachem cache, for example
+\code{cachem::cache_mem(max_age = 300, evict = "fifo")}. Reuse the same object
+across calls. Entries are separate for each API key. Disk caches store
+sensitive report contents. By default nothing is cached.}
+
+\item{refresh}{Fetch fresh reports and replace matching cache entries.}
 }
 \value{
+For multiple inputs, a named list in input order. For one input,
 list containing IP analysis results including geolocation,
 ASN information, DNS resolutions, detected URLs, and threat intelligence
 }
 \description{
 Retrieves comprehensive analysis report for an IP address, including
 geolocation, ASN information, DNS resolutions, and detected URLs.
+}
+\details{
+Supply a vector for a batch. See \link{report_options} for caching
+and batch error handling.
 }
 \examples{
 \dontrun{

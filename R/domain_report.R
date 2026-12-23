@@ -9,10 +9,14 @@
 #' @param key API key for this request. Defaults to the configured key.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}
 #'
-#' @return A \code{virustotal_domain_report} object containing domain analysis
+#' @return For multiple inputs, a named list in input order. For one input,
+#'   A \code{virustotal_domain_report} object containing domain analysis
 #'   results including WHOIS data, DNS resolutions, detected URLs, categories,
 #'   and threat intelligence
 #'
+#' @inheritParams report_options
+#' @details Supply a vector for a batch. See [report_options] for caching
+#'   and batch error handling.
 #' @export
 #' @family domain operations
 #'
@@ -31,45 +35,12 @@
 #' print(report1)
 #' summary(report1)
 #' }
-domain_report <- function(domain = NULL, ..., key = vt_key()) {
-  # Handle NULL argument
-  if (is.null(domain)) {
-    stop(virustotal_validation_error(
-      message = "Domain must be provided",
-      parameter = "domain",
-      value = "NULL"
-    ))
+domain_report <- function(domain = NULL, ..., key = vt_key(), cache = NULL, refresh = FALSE) {
+  if (!is.character(domain) || !length(domain) || anyNA(domain) || any(!nzchar(domain))) {
+    stop(virustotal_validation_error("Expected nonempty domain names.", "domain", domain))
   }
-
-  tryCatch(
-    {
-      assert_character(domain, len = 1, any.missing = FALSE, min.chars = 1)
-    },
-    error = function(e) {
-      stop(virustotal_validation_error(
-        message = "Domain must be a non-empty character string",
-        parameter = "domain",
-        value = if (is.null(domain)) "NULL" else class(domain)[1]
-      ))
-    }
-  )
-
-  domain <- sanitize_domain(domain)
-
-  tryCatch(
-    {
-      response <- vt_get(path = paste0("domains/", domain), key = key, ...)
-
-      virustotal_domain_report(response)
-    },
-    error = function(e) {
-      if (!inherits(e, "virustotal_error")) {
-        stop(virustotal_error(
-          message = paste("Failed to retrieve domain report:", e$message),
-          response = NULL
-        ))
-      }
-      stop(e)
-    }
+  fetch_reports(
+    domain, "domains", sanitize_domain, virustotal_domain_report,
+    key, cache, refresh, ...
   )
 }

@@ -4,19 +4,33 @@
 \alias{get_ip_votes}
 \title{Retrieve votes for an IP address}
 \usage{
-get_ip_votes(ip = NULL, limit = NULL, cursor = NULL, ...)
+get_ip_votes(
+  ip = NULL,
+  limit = NULL,
+  cursor = NULL,
+  ...,
+  max_results = NULL,
+  simplify = FALSE
+)
 }
 \arguments{
 \item{ip}{IP address. String. Required.}
 
-\item{limit}{Maximum number of results (positive integer). Omit to use the API default.}
+\item{limit}{Page size (positive integer). Omit to use the API default.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
+
+\item{max_results}{Positive total row limit, \code{Inf} for all, or NULL for one page.}
+
+\item{simplify}{Return a data frame. Comments include text and votes,
+votes include verdicts, relationships include object IDs and types,
+and sandbox reports retain nested attributes in a list column.}
 }
 \value{
-named list
+A response list or, with \code{simplify = TRUE}, a data frame.
+See \link{pagination} for row limits and resuming.
 }
 \description{
 Retrieve votes for an IP address

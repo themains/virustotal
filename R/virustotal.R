@@ -32,7 +32,7 @@
 #' @importFrom jsonlite fromJSON
 #' @importFrom curl form_file
 #' @importFrom openssl base64_encode
-#' @importFrom checkmate assert_character assert_count assert_file_exists assert_string
+#' @importFrom checkmate assert_flag assert_character assert_count assert_file_exists assert_string
 #' @importFrom checkmate test_number test_string
 #' @importFrom checkstring is_hex
 #' @importFrom rlang %||%
@@ -116,7 +116,7 @@ vt_perform <- function(http_request, allow_redirect = FALSE) {
       max(wait, delay, na.rm = TRUE)
     },
     is_transient = function(response) {
-      if (authenticated) record_request()
+      if (authenticated) record_request(retry = attempts > 0L)
       attempts <<- attempts + 1L
       resp_status(response) %in% c(429, 503)
     }
@@ -273,6 +273,7 @@ vt_get_raw <- function(path, key = vt_key(), ...) {
     location <- resp_header(response, "Location")
     target <- if (test_string(location, min.chars = 1)) {
       tryCatch(
+        # Rebuilding a signed URL with url_build() can decode %2F and rewrite +.
         curl::curl_parse_url(location, baseurl = http_request$url, decode = FALSE, params = FALSE),
         error = function(e) NULL
       )

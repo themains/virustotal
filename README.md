@@ -80,9 +80,70 @@ quota](https://docs.virustotal.com/reference/public-vs-premium-api) of
 at midnight UTC and covers all keys in the current R session. Other
 processes can spend part of your quota.
 
+### Working with results
+
+In the development version, a vector of identifiers requests each
+distinct report once. The summary preserves input order and shows lookup
+failures in an `error` column. Both extractors work locally on the
+reports you already have.
+
+``` r
+reports <- domain_report(c("example.org", "example.com"))
+get_detection_summary(reports)
+get_engine_results(reports)
+get_quota_usage()
+```
+
+To reuse recent reports across calls, pass the same cache to each
+lookup. Caching is off by default. This example keeps results in memory
+for five minutes.
+
+``` r
+cache <- cachem::cache_mem(max_age = 300, evict = "fifo")
+domain_report("example.org", cache = cache)
+domain_report("example.org", cache = cache, refresh = TRUE)
+```
+
+Collections return one page by default. Set `max_results` for a total
+row limit and `limit` for the page size. Each page costs a request. Use
+`max_results = Inf` only if you want every available page.
+
+``` r
+comments <- get_domain_comments("example.org", max_results = 20, simplify = TRUE)
+attr(comments, "pages_read")
+cursor <- attr(comments, "next_cursor")
+if (!is.null(cursor)) {
+  more <- get_domain_comments("example.org", cursor = cursor, simplify = TRUE)
+}
+```
+
+A new scan runs on VirusTotal. Save its ID to check later with
+`get_analysis(scan$data$id)`, or wait in R. Each status check uses
+quota.
+
+``` r
+scan <- scan_url("https://example.org")
+analysis <- wait_for_analysis(scan, timeout = 120)
+get_detection_summary(analysis)
+```
+
+For an interactive session or a Shiny app, install `promises` and
+`later` and choose this alternative to blocking. The callback runs when
+VirusTotal finishes. Keep the R session running while the promise is
+pending.
+
+``` r
+pending <- wait_for_analysis(scan, async = TRUE)
+promises::then(
+  pending,
+  function(analysis) print(get_detection_summary(analysis)),
+  function(error) message(conditionMessage(error))
+)
+```
+
 The
 [vignette](https://themains.github.io/virustotal/articles/using_virustotal.html)
-walks through the full surface:
+covers the other endpoints.
 
 ``` r
 vignette("using_virustotal", package = "virustotal")

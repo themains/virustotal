@@ -4,7 +4,10 @@
 \alias{record_request}
 \title{Record a performed request}
 \usage{
-record_request()
+record_request(retry = FALSE)
+}
+\arguments{
+\item{retry}{Whether this response was a retry.}
 }
 \value{
 Invisible TRUE

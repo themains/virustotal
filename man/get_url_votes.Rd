@@ -4,19 +4,33 @@
 \alias{get_url_votes}
 \title{Retrieve votes for a URL}
 \usage{
-get_url_votes(url_id = NULL, limit = NULL, cursor = NULL, ...)
+get_url_votes(
+  url_id = NULL,
+  limit = NULL,
+  cursor = NULL,
+  ...,
+  max_results = NULL,
+  simplify = FALSE
+)
 }
 \arguments{
 \item{url_id}{URL or URL ID from VirusTotal}
 
-\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
+\item{limit}{Page size (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
+
+\item{max_results}{Positive total row limit, \code{Inf} for all, or NULL for one page.}
+
+\item{simplify}{Return a data frame. Comments include text and votes,
+votes include verdicts, relationships include object IDs and types,
+and sandbox reports retain nested attributes in a list column.}
 }
 \value{
-list containing URL votes
+A response list or, with \code{simplify = TRUE}, a data frame.
+See \link{pagination} for row limits and resuming.
 }
 \description{
 Retrieve votes for a URL

@@ -29,6 +29,8 @@ test_that("real HTTP retries recover and count every response", {
     result <- get_domain_info(mode)
     expect_equal(result$data$attempts, 2)
     expect_equal(get_rate_limit_status()$requests_used, 2)
+    expect_equal(get_quota_usage()$session_requests, 2)
+    expect_equal(get_quota_usage()$session_retries, 1)
   }
 })
 

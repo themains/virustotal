@@ -1,5 +1,12 @@
 # virustotal (development version)
 
+* File, domain, IP, and URL reports accept vectors and optional cachem caches.
+  Use `get_detection_summary()` and `get_engine_results()` to analyze saved
+  responses locally. IP and URL reports now have their own response classes.
+* Collections support `max_results` and `simplify`. One page as a list
+  remains the default. Resume using the `next_cursor` attribute.
+* `wait_for_analysis()` polls submitted scans. Use `async = TRUE` to keep
+  working while it runs. `get_quota_usage()` reports session usage including retries.
 * All file functions validate MD5, SHA-1, and SHA-256 hashes before sending
   a request. Invalid hashes raise a `virustotal_validation_error`.
 * **Breaking change.** The eight sandbox functions use American English.

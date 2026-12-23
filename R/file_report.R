@@ -7,9 +7,13 @@
 #' @param key API key for this request. Defaults to the configured key.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}
 #'
-#' @return A \code{virustotal_file_report} object containing file analysis results
+#' @return For multiple inputs, a named list in input order. For one input,
+#'   A \code{virustotal_file_report} object containing file analysis results
 #'   including antivirus scans, file metadata, and threat detection information
 #'
+#' @inheritParams report_options
+#' @details Supply a vector for a batch. See [report_options] for caching
+#'   and batch error handling.
 #' @export
 #' @family file operations
 #'
@@ -30,23 +34,10 @@
 #' # Work with the rich nested structure returned by v3 API
 #' print(report$data$attributes$last_analysis_stats)
 #' }
-file_report <- function(hash = NULL, ..., key = vt_key()) {
-  validate_hash(hash)
-
-  tryCatch(
-    {
-      response <- vt_get(path = paste0("files/", hash), key = key, ...)
-
-      virustotal_file_report(response)
-    },
-    error = function(e) {
-      if (!inherits(e, "virustotal_error")) {
-        stop(virustotal_error(
-          message = paste("Failed to retrieve file report:", e$message),
-          response = NULL
-        ))
-      }
-      stop(e)
-    }
+file_report <- function(hash = NULL, ..., key = vt_key(), cache = NULL, refresh = FALSE) {
+  if (!is.character(hash) || !length(hash)) validate_hash(hash)
+  fetch_reports(
+    hash, "files", validate_hash, virustotal_file_report,
+    key, cache, refresh, ...
   )
 }

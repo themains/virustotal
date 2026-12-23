@@ -4,7 +4,7 @@
 \alias{file_report}
 \title{Get File Scan Report}
 \usage{
-file_report(hash = NULL, ..., key = vt_key())
+file_report(hash = NULL, ..., key = vt_key(), cache = NULL, refresh = FALSE)
 }
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256). For analysis IDs returned
@@ -13,13 +13,25 @@ by scans, use \code{\link{get_analysis}}.}
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}}
 
 \item{key}{API key for this request. Defaults to the configured key.}
+
+\item{cache}{Optional cachem cache, for example
+\code{cachem::cache_mem(max_age = 300, evict = "fifo")}. Reuse the same object
+across calls. Entries are separate for each API key. Disk caches store
+sensitive report contents. By default nothing is cached.}
+
+\item{refresh}{Fetch fresh reports and replace matching cache entries.}
 }
 \value{
+For multiple inputs, a named list in input order. For one input,
 A \code{virustotal_file_report} object containing file analysis results
 including antivirus scans, file metadata, and threat detection information
 }
 \description{
 Retrieves detailed analysis results for a file from VirusTotal using the v3 API.
+}
+\details{
+Supply a vector for a batch. See \link{report_options} for caching
+and batch error handling.
 }
 \examples{
 \dontrun{

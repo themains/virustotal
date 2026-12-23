@@ -16,6 +16,12 @@ reference:
   - domain_report
   - ip_report
   - get_analysis
+  - wait_for_analysis
+  - get_detection_summary
+  - get_engine_results
+  - report_options
+  - pagination
+  - get_quota_usage
 
 - title: Scanning and rescanning
   contents:

@@ -4,7 +4,13 @@
 \alias{domain_report}
 \title{Get Domain Report}
 \usage{
-domain_report(domain = NULL, ..., key = vt_key())
+domain_report(
+  domain = NULL,
+  ...,
+  key = vt_key(),
+  cache = NULL,
+  refresh = FALSE
+)
 }
 \arguments{
 \item{domain}{Hostname or HTTP(S) URL. The full hostname, including any subdomain,
@@ -13,8 +19,16 @@ identifies the VirusTotal domain object.}
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}}
 
 \item{key}{API key for this request. Defaults to the configured key.}
+
+\item{cache}{Optional cachem cache, for example
+\code{cachem::cache_mem(max_age = 300, evict = "fifo")}. Reuse the same object
+across calls. Entries are separate for each API key. Disk caches store
+sensitive report contents. By default nothing is cached.}
+
+\item{refresh}{Fetch fresh reports and replace matching cache entries.}
 }
 \value{
+For multiple inputs, a named list in input order. For one input,
 A \code{virustotal_domain_report} object containing domain analysis
 results including WHOIS data, DNS resolutions, detected URLs, categories,
 and threat intelligence
@@ -23,6 +37,10 @@ and threat intelligence
 Retrieves comprehensive analysis report for a given domain, including
 WHOIS information, DNS resolutions, detected URLs, and threat intelligence
 data.
+}
+\details{
+Supply a vector for a batch. See \link{report_options} for caching
+and batch error handling.
 }
 \examples{
 \dontrun{

@@ -4,19 +4,33 @@
 \alias{get_file_behaviors}
 \title{Get File Behaviors}
 \usage{
-get_file_behaviors(hash = NULL, limit = NULL, cursor = NULL, ...)
+get_file_behaviors(
+  hash = NULL,
+  limit = NULL,
+  cursor = NULL,
+  ...,
+  max_results = NULL,
+  simplify = FALSE
+)
 }
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256). Required.}
 
-\item{limit}{Maximum number of results (positive integer). Omit to use the API default.}
+\item{limit}{Page size (positive integer). Omit to use the API default.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
+
+\item{max_results}{Positive total row limit, \code{Inf} for all, or NULL for one page.}
+
+\item{simplify}{Return a data frame. Comments include text and votes,
+votes include verdicts, relationships include object IDs and types,
+and sandbox reports retain nested attributes in a list column.}
 }
 \value{
-list containing behavior reports from various sandboxes
+A response list or, with \code{simplify = TRUE}, a data frame.
+See \link{pagination} for row limits and resuming.
 }
 \description{
 Retrieves all behavior reports for a file from various sandboxes.

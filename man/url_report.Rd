@@ -4,19 +4,33 @@
 \alias{url_report}
 \title{Get URL Report}
 \usage{
-url_report(url_id = NULL, ...)
+url_report(url_id = NULL, ..., key = vt_key(), cache = NULL, refresh = FALSE)
 }
 \arguments{
 \item{url_id}{URL or URL ID from VirusTotal. String. Required.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
+
+\item{key}{API key for this request.}
+
+\item{cache}{Optional cachem cache, for example
+\code{cachem::cache_mem(max_age = 300, evict = "fifo")}. Reuse the same object
+across calls. Entries are separate for each API key. Disk caches store
+sensitive report contents. By default nothing is cached.}
+
+\item{refresh}{Fetch fresh reports and replace matching cache entries.}
 }
 \value{
+For multiple inputs, a named list in input order. For one input,
 list containing URL analysis results including scan details,
 detection information, and metadata
 }
 \description{
 Retrieve a scan report for a given URL or URL ID from VirusTotal.
+}
+\details{
+Supply a vector for a batch. See \link{report_options} for caching
+and batch error handling.
 }
 \examples{
 \dontrun{

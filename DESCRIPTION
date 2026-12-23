@@ -28,6 +28,9 @@ Imports:
     checkstring (>= 0.2.1),
     rlang (>= 1.0.0)
 Suggests:
+    cachem,
+    later,
+    promises,
     knitr (>= 1.30),
     rmarkdown (>= 2.0),
     testthat (>= 3.2.1),

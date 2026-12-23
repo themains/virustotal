@@ -4,19 +4,33 @@
 \alias{get_file_votes}
 \title{Retrieve votes for a file}
 \usage{
-get_file_votes(hash = NULL, limit = NULL, cursor = NULL, ...)
+get_file_votes(
+  hash = NULL,
+  limit = NULL,
+  cursor = NULL,
+  ...,
+  max_results = NULL,
+  simplify = FALSE
+)
 }
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256)}
 
-\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
+\item{limit}{Page size (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
+
+\item{max_results}{Positive total row limit, \code{Inf} for all, or NULL for one page.}
+
+\item{simplify}{Return a data frame. Comments include text and votes,
+votes include verdicts, relationships include object IDs and types,
+and sandbox reports retain nested attributes in a list column.}
 }
 \value{
-list containing file votes
+A response list or, with \code{simplify = TRUE}, a data frame.
+See \link{pagination} for row limits and resuming.
 }
 \description{
 Retrieve votes for a file

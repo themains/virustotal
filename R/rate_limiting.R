@@ -21,6 +21,8 @@ init_rate_limit <- function() {
   .virustotal_state$max_requests <- 4
   .virustotal_state$day <- NULL
   .virustotal_state$daily_used <- 0L
+  .virustotal_state$session_requests <- 0L
+  .virustotal_state$session_retries <- 0L
   .virustotal_state$initialized <- TRUE
 }
 
@@ -39,10 +41,11 @@ is_rate_limit_initialized <- function() {
 #' Records each HTTP response, including retries, and discards timestamps
 #' outside the current minute. The daily count resets separately.
 #'
+#' @param retry Whether this response was a retry.
 #' @return Invisible TRUE
 #' @keywords internal
 #' @family rate limiting
-record_request <- function() {
+record_request <- function(retry = FALSE) {
   if (!is_rate_limit_initialized()) {
     init_rate_limit()
   }
@@ -53,6 +56,8 @@ record_request <- function() {
     .virustotal_state$daily_used <- 0L
   }
   .virustotal_state$daily_used <- .virustotal_state$daily_used + 1L
+  .virustotal_state$session_requests <- .virustotal_state$session_requests + 1L
+  if (retry) .virustotal_state$session_retries <- .virustotal_state$session_retries + 1L
   requests <- .virustotal_state$requests
   .virustotal_state$requests <- c(
     requests[requests > now - .virustotal_state$window_size], now
@@ -123,4 +128,23 @@ quota_delay <- function() {
     ))
   }
   status$wait
+}
+
+#' Inspect local request usage
+#'
+#' Counts authenticated responses and retries. Asynchronous polls count at
+#' submission, even if the connection fails. Totals include all keys in
+#' this R session. Other processes and actual account balances are unknown.
+#' @return A list of session totals, retry count, rolling minute usage,
+#'   local limits, remaining requests and estimated wait in seconds.
+#'   Daily usage resets at midnight UTC. An unset daily cap is unlimited locally.
+#' @export
+get_quota_usage <- function() {
+  usage <- get_rate_limit_status()
+  usage$session_requests <- .virustotal_state$session_requests
+  usage$session_retries <- .virustotal_state$session_retries
+  usage$throttle <- isTRUE(getOption("virustotal.throttle", TRUE))
+  if (usage$daily_remaining == 0) usage$wait <- max(usage$wait, usage$seconds_to_midnight)
+  if (!usage$throttle) usage$wait <- 0
+  usage
 }

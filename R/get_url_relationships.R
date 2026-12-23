@@ -2,11 +2,13 @@
 #'
 #' @param url_id URL or URL ID from VirusTotal
 #' @param relationship A VirusTotal relationship name such as `graphs`.
-#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
+#' @param limit Page size (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
-#' @return A list containing the IDs and types of the related objects.
+#' @inheritParams pagination
+#' @return A response list or, with `simplify = TRUE`, a data frame.
+#'   See [pagination] for row limits and resuming.
 #'
 #' @export
 #'
@@ -24,15 +26,16 @@
 #' )
 #' }
 get_url_relationships <- function(url_id = NULL, relationship = NULL,
-                                  limit = NULL, cursor = NULL, ...) {
+                                  limit = NULL, cursor = NULL, ...,
+                                  max_results = NULL, simplify = FALSE) {
   assert_url_input(url_id)
   validate_relationship(relationship)
 
   url_id <- vt_url_id(url_id)
 
   path <- paste0("urls/", url_id, "/relationships/", relationship)
-  vt_get(
+  collect_pages(
     path = path,
-    query = page_query(limit, cursor), ...
+    kind = "relationships", limit, cursor, max_results, simplify, ...
   )
 }

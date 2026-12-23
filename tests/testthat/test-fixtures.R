@@ -82,3 +82,23 @@ test_that("an unknown resource raises a typed not-found error", {
     )
   })
 })
+
+test_that("engine rows reproduce recorded summary counts without extra requests", {
+  local_key_for_replay()
+  for (kind in c("file", "domain", "ip", "url")) {
+    httptest2::with_mock_dir(file.path("_fixtures", kind), {
+      report <- switch(kind,
+        file = file_report("99017f6eebbac24f351415dd410d522d"),
+        domain = domain_report("google.com"),
+        ip = ip_report("8.8.8.8"),
+        url = url_report("http://www.google.com")
+      )
+      expect_s3_class(report, paste0("virustotal_", kind, "_report"))
+      summary <- get_detection_summary(report)
+      engines <- get_engine_results(report)
+      for (category in unique(engines$category)) {
+        expect_equal(summary[[chartr("-", "_", category)]], sum(engines$category == category))
+      }
+    })
+  }
+})
