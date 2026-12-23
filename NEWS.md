@@ -1,3 +1,7 @@
+# virustotal (development version)
+
+* URL operations reject whitespace-only URLs and identifiers before making a request.
+
 # virustotal 0.8.0
 
 * Domain requests preserve the full hostname. In particular,

@@ -25,7 +25,7 @@
 #' }
 get_url_relationships <- function(url_id = NULL, relationship = NULL,
                                   limit = NULL, cursor = NULL, ...) {
-  assert_character(url_id, len = 1, any.missing = FALSE, min.chars = 1)
+  assert_url_input(url_id)
   validate_relationship(relationship)
 
   url_id <- vt_url_id(url_id)

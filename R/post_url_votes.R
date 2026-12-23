@@ -19,7 +19,7 @@
 #' post_url_votes(url_id = 'http://www.google.com', verdict = 'harmless')
 #' }
 post_url_votes <- function(url_id = NULL, verdict = NULL, ...) {
-  assert_character(url_id, len = 1, any.missing = FALSE, min.chars = 1)
+  assert_url_input(url_id)
 
   validate_verdict(verdict)
 

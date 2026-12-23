@@ -26,11 +26,9 @@
 #' rescan_url("aHR0cDovL3d3dy5nb29nbGUuY29tLw")
 #' }
 rescan_url <- function(url_id = NULL, ...) {
-  assert_character(url_id, len = 1, any.missing = FALSE, min.chars = 1)
+  assert_url_input(url_id)
 
-  url_id <- validate_input(url_id)
-
-  url_id <- vt_url_id(url_id)
+  url_id <- vt_url_id(trimws(url_id))
 
   path <- paste0("urls/", url_id, "/analyse")
   res <- virustotal_POST(path = path, ...)

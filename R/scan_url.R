@@ -21,7 +21,7 @@
 #' scan_url("http://www.google.com")
 #' }
 scan_url <- function(url = NULL, ...) {
-  assert_character(url, len = 1, any.missing = FALSE, min.chars = 1)
+  assert_url_input(url)
 
   res <- virustotal_POST(
     path = "urls", body = list(url = url),

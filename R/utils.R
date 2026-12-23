@@ -8,33 +8,17 @@
 #' @family utilities
 NULL
 
-#' Simple input validation
-#'
-#' Basic input validation and sanitization for VirusTotal API calls.
-#' Replaces over-engineered security functions with simpler checks.
-#'
-#' @param input Character string to validate
-#' @return Cleaned input string
-#' @keywords internal
-validate_input <- function(input) {
-  # Use checkmate for consistent validation
-  tryCatch(
-    {
-      assert_character(input, len = 1, any.missing = FALSE, min.chars = 1)
-    },
-    error = function(e) {
-      stop(virustotal_validation_error(
-        message = "Input must be a single non-empty character string",
-        parameter = "input",
-        value = input
-      ))
-    }
-  )
-
-  # Basic cleanup - remove leading/trailing whitespace
-  input <- trimws(input)
-
-  input
+assert_url_input <- function(input) {
+  arg <- deparse(substitute(input))
+  assert_character(input, len = 1, any.missing = FALSE, min.chars = 1, .var.name = arg)
+  if (!nzchar(trimws(input, whitespace = "[\\h\\v]"))) {
+    stop(virustotal_validation_error(
+      message = paste(arg, "must not be blank"),
+      parameter = arg,
+      value = input
+    ))
+  }
+  invisible(input)
 }
 
 #' Check if running in a safe environment

@@ -20,7 +20,7 @@
 #' get_url_comments(url_id = 'http://www.google.com')
 #' }
 get_url_comments <- function(url_id = NULL, limit = NULL, cursor = NULL, ...) {
-  assert_character(url_id, len = 1, any.missing = FALSE, min.chars = 1)
+  assert_url_input(url_id)
 
   url_id <- vt_url_id(url_id)
 

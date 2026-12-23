@@ -22,7 +22,7 @@
 #' )
 #' }
 post_url_comments <- function(url_id = NULL, comment = NULL, ...) {
-  assert_character(url_id, len = 1, any.missing = FALSE, min.chars = 1)
+  assert_url_input(url_id)
   assert_character(comment, len = 1, any.missing = FALSE, min.chars = 1)
 
   url_id <- vt_url_id(url_id)

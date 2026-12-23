@@ -105,3 +105,32 @@ test_that("URL identifiers are independent of the R string encoding", {
   latin1 <- iconv(url, "UTF-8", "latin1")
   expect_identical(vt_url_id(latin1), urlsafe_id(enc2utf8(url)))
 })
+
+test_that("blank URLs and identifiers never reach the request layer", {
+  cap <- new_capture()
+  use_capture(cap)
+
+  blank <- " \t\r\n"
+  expect_error(scan_url(blank), "must not be blank")
+  expect_error(url_report(blank), "must not be blank")
+  expect_error(rescan_url(blank), "must not be blank")
+  expect_error(get_url_comments(blank), "must not be blank")
+  expect_error(get_url_votes(blank), "must not be blank")
+  expect_error(get_url_relationships(blank, "comments"), "must not be blank")
+  expect_error(post_url_comments(blank, "example"), "must not be blank")
+  expect_error(post_url_votes(blank, "harmless"), "must not be blank")
+  expect_length(cap$calls, 0L)
+})
+
+test_that("URL validation preserves query text and existing identifiers", {
+  cap <- new_capture()
+  use_capture(cap)
+
+  url <- "https://example.org/?note=data:info"
+  scan_url(url)
+  expect_identical(cap$last()$body$url, url)
+  url_report("aB_c-D")
+  expect_identical(cap$last()$path, "urls/aB_c-D")
+  rescan_url(" aB_c-D ")
+  expect_identical(cap$last()$path, "urls/aB_c-D/analyse")
+})
