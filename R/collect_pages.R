@@ -22,7 +22,7 @@ NULL
 collect_pages <- function(path, kind, limit, cursor, max_results, simplify, ..., filter = NULL) {
   assert_flag(simplify)
   if (!identical(max_results, Inf)) {
-    assert_count(max_results, positive = TRUE, null.ok = TRUE)
+    assert_count(max_results, positive = TRUE, null.ok = TRUE, tol = 0)
   }
   query <- page_query(limit, cursor)
   if (!is.null(filter)) query$filter <- filter

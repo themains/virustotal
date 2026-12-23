@@ -70,6 +70,17 @@ test_that("collection requests only remaining rows and preserves the cursor", {
   expect_identical(raw$meta$cursor, "third")
 })
 
+test_that("fractional counts fail before a page request even near a whole number", {
+  calls <- 0L
+  local_mocked_bindings(vt_get = function(...) {
+    calls <<- calls + 1L
+    list(data = list())
+  })
+  expect_error(get_comments(limit = 2 - 1e-9), "limit")
+  expect_error(get_comments(max_results = 2 + 1e-9), "max_results")
+  expect_identical(calls, 0L)
+})
+
 test_that("collection catches token cycles, even on resume", {
   calls <- 0L
   local_mocked_bindings(vt_get = function(...) {

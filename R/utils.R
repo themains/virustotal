@@ -123,7 +123,7 @@ validate_verdict <- function(verdict) {
 }
 
 page_query <- function(limit, cursor) {
-  assert_count(limit, positive = TRUE, null.ok = TRUE)
+  assert_count(limit, positive = TRUE, null.ok = TRUE, tol = 0)
   assert_string(cursor, min.chars = 1, null.ok = TRUE)
   list(limit = limit, cursor = cursor)
 }
