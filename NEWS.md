@@ -1,5 +1,7 @@
 # virustotal (development version)
 
+* All file functions validate MD5, SHA-1, and SHA-256 hashes before sending
+  a request. Invalid hashes raise a `virustotal_validation_error`.
 * **Breaking change.** The eight sandbox functions use American English.
   Replace `get_behaviour_*` with `get_behavior_*`, `get_file_behaviour_*` with
   `get_file_behavior_*`, and `get_file_behaviours()` with `get_file_behaviors()`.

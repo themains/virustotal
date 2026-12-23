@@ -25,7 +25,7 @@
 #' )
 #' }
 download_file <- function(hash = NULL, output_path = NULL, ...) {
-  assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
+  validate_hash(hash)
 
   path <- paste0("files/", hash, "/download")
   download_bytes(path, output_path, ...)

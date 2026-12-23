@@ -20,8 +20,7 @@
 #' get_file_votes(hash = '99017f6eebbac24f351415dd410d522d')
 #' }
 get_file_votes <- function(hash = NULL, limit = NULL, cursor = NULL, ...) {
-  # Validate hash using checkmate
-  assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
+  validate_hash(hash)
 
   res <- vt_get(
     path = paste0("files/", hash, "/votes"),

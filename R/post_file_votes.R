@@ -19,7 +19,7 @@
 #' post_file_votes(hash = '99017f6eebbac24f351415dd410d522d', verdict = 'malicious')
 #' }
 post_file_votes <- function(hash = NULL, verdict = NULL, ...) {
-  assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
+  validate_hash(hash)
   assert_character(verdict, len = 1, any.missing = FALSE)
 
   validate_verdict(verdict)

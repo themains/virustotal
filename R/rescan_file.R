@@ -21,7 +21,7 @@
 #' rescan_file(hash = '99017f6eebbac24f351415dd410d522d')
 #' }
 rescan_file <- function(hash = NULL, ...) {
-  assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
+  validate_hash(hash)
 
   res <- vt_post(path = paste0("files/", hash, "/analyse"), ...)
 

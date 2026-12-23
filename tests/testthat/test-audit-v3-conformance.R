@@ -157,8 +157,9 @@ test_that("URL operations accept mixed-case schemes and preserve the original UR
 test_that("relationship queries accept names added by the service", {
   cap <- new_capture()
   use_capture(cap)
-  get_file_relationships("hash", "graphs")
-  expect_identical(cap$last()$path, "files/hash/relationships/graphs")
+  hash <- strrep("a", 64)
+  get_file_relationships(hash, "graphs")
+  expect_identical(cap$last()$path, paste0("files/", hash, "/relationships/graphs"))
   get_url_relationships("id", "related_comments")
   expect_identical(cap$last()$path, "urls/id/relationships/related_comments")
 })

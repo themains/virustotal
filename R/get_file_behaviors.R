@@ -25,7 +25,7 @@
 #' get_file_behaviors(hash = '99017f6eebbac24f351415dd410d522d', limit = 5)
 #' }
 get_file_behaviors <- function(hash = NULL, limit = NULL, cursor = NULL, ...) {
-  assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
+  validate_hash(hash)
 
   res <- vt_get(
     path = paste0("files/", hash, "/behaviours"),

@@ -30,51 +30,8 @@
 #' # Work with the rich nested structure returned by v3 API
 #' print(report$data$attributes$last_analysis_stats)
 #' }
-file_report <- function(hash, ..., key = vt_key()) {
-  # Handle missing argument first
-  if (missing(hash)) {
-    stop(virustotal_validation_error(
-      message = "Hash must be provided",
-      parameter = "hash",
-      value = "missing"
-    ))
-  }
-
-  if (is.null(hash)) {
-    stop(virustotal_validation_error(
-      message = "Hash cannot be NULL",
-      parameter = "hash",
-      value = "NULL"
-    ))
-  }
-
-  # Input validation
-  tryCatch(
-    {
-      assert_character(hash,
-        len = 1, any.missing = FALSE,
-        min.chars = 1
-      )
-    },
-    error = function(e) {
-      stop(virustotal_validation_error(
-        message = "Hash must be a non-empty character string",
-        parameter = "hash",
-        value = if (is.null(hash)) "NULL" else class(hash)[1]
-      ))
-    }
-  )
-
-  # Validate hash format (basic check)
-  # MD5, SHA1, or SHA256 lengths
-  if (!grepl("^[a-fA-F0-9]+$", hash) ||
-        (!nchar(hash) %in% c(32, 40, 64))) {
-    stop(virustotal_validation_error(
-      message = "Hash must be a valid MD5 (32), SHA1 (40), or SHA256 (64)",
-      parameter = "hash",
-      value = hash
-    ))
-  }
+file_report <- function(hash = NULL, ..., key = vt_key()) {
+  validate_hash(hash)
 
   tryCatch(
     {

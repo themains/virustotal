@@ -23,7 +23,7 @@ test_that("pagination validates before sending a request", {
     expect_error(get_domain_votes("example.org", cursor = token), "cursor")
   }
   expect_length(cap$calls, 0L)
-  get_file_comments("id", limit = 2, cursor = "next")
+  get_file_comments(strrep("a", 40), limit = 2, cursor = "next")
   expect_equal(cap$last()$query, list(limit = 2, cursor = "next"))
 })
 
@@ -33,7 +33,7 @@ test_that("all vote endpoints use the same named verdict", {
   post_ip_votes("192.0.2.1", verdict = "harmless")
   post_domain_votes("example.org", verdict = "harmless")
   post_url_votes("id", verdict = "harmless")
-  post_file_votes("id", verdict = "harmless")
+  post_file_votes(strrep("a", 40), verdict = "harmless")
   expect_length(cap$calls, 4)
   for (call in cap$calls) {
     expect_identical(call$body$data$attributes$verdict, "harmless")

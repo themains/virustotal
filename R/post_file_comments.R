@@ -22,7 +22,7 @@
 #' )
 #' }
 post_file_comments <- function(hash = NULL, comment = NULL, ...) {
-  assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
+  validate_hash(hash)
   assert_character(comment, len = 1, any.missing = FALSE, min.chars = 1)
 
   comment_body <- list(data = list(

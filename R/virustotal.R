@@ -34,6 +34,7 @@
 #' @importFrom openssl base64_encode
 #' @importFrom checkmate assert_character assert_count assert_file_exists assert_string
 #' @importFrom checkmate test_number test_string
+#' @importFrom checkstring is_hex
 #' @importFrom rlang %||%
 #' @importFrom tools toTitleCase
 #' @importFrom utils packageVersion

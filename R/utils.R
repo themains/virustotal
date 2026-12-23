@@ -92,6 +92,18 @@ virustotal_info <- function() {
   invisible(NULL)
 }
 
+validate_hash <- function(hash) {
+  if (!is_hex(hash) || !nchar(hash) %in% c(32L, 40L, 64L)) {
+    stop(virustotal_validation_error(
+      message = "Expected an MD5, SHA-1, or SHA-256 hash.",
+      parameter = "hash",
+      value = hash
+    ))
+  }
+
+  invisible(hash)
+}
+
 validate_relationship <- function(relationship) {
   assert_character(relationship, len = 1, any.missing = FALSE, min.chars = 1)
   if (!grepl("^[a-z][a-z0-9_]*$", relationship)) {

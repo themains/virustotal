@@ -25,7 +25,7 @@
 #' }
 get_file_relationships <- function(hash = NULL, relationship = NULL,
                                    limit = NULL, cursor = NULL, ...) {
-  assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
+  validate_hash(hash)
   validate_relationship(relationship)
 
   res <- vt_get(

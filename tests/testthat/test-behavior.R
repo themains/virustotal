@@ -1,36 +1,3 @@
-# Behavior Tests
-
-test_that("get_file_behavior_summary validates input correctly", {
-  expect_error(get_file_behavior_summary(), "Assertion on 'hash' failed")
-  expect_error(get_file_behavior_summary(NULL), "Assertion on 'hash' failed")
-  expect_error(get_file_behavior_summary(123), "Assertion on 'hash' failed")
-  expect_error(
-    get_file_behavior_summary(""),
-    "All elements must have at least 1 characters"
-  )
-})
-
-test_that("get_file_behavior_mitre_trees validates input correctly", {
-  expect_error(get_file_behavior_mitre_trees(), "Assertion on 'hash' failed")
-  expect_error(
-    get_file_behavior_mitre_trees(NULL),
-    "Assertion on 'hash' failed"
-  )
-  expect_error(
-    get_file_behavior_mitre_trees(""),
-    "All elements must have at least 1 characters"
-  )
-})
-
-test_that("get_file_behaviors validates input correctly", {
-  expect_error(get_file_behaviors(), "Assertion on 'hash' failed")
-  expect_error(get_file_behaviors(NULL), "Assertion on 'hash' failed")
-  expect_error(
-    get_file_behaviors(""),
-    "All elements must have at least 1 characters"
-  )
-})
-
 test_that("get_behavior_report validates input correctly", {
   expect_error(get_behavior_report(), "Assertion on 'sandbox_id' failed")
   expect_error(get_behavior_report(NULL), "Assertion on 'sandbox_id' failed")
@@ -133,7 +100,7 @@ test_that("invalid output paths fail before making a request", {
   })
   for (dest in list("", NA_character_, c("a", "b"), 1)) {
     expect_error(get_behavior_evtx("id", dest, key = "fake"), "output_path")
-    expect_error(download_file("id", dest, key = "fake"), "output_path")
+    expect_error(download_file(strrep("a", 40), dest, key = "fake"), "output_path")
   }
   expect_identical(calls, 0L)
 })

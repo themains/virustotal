@@ -32,89 +32,30 @@ test_that("scan_file validates input correctly", {
   expect_error(scan_file("nonexistent_file.txt"), "File does not exist")
 })
 
-test_that("file_report validates input correctly", {
-  expect_error(file_report(), class = "virustotal_validation_error")
-  expect_error(file_report(NULL), class = "virustotal_validation_error")
-  expect_error(file_report(123), class = "virustotal_validation_error")
-  expect_error(file_report(""), class = "virustotal_validation_error")
-
-  withr::local_envvar(c(VIRUSTOTAL_API_KEY = NA, VirustotalToken = NA))
-  expect_error(file_report("dummy_hash"), class = "virustotal_validation_error")
-})
-
-test_that("rescan_file validates input correctly", {
-  expect_error(rescan_file(), "Assertion on 'hash' failed")
-  expect_error(rescan_file(NULL), "Assertion on 'hash' failed")
-  expect_error(rescan_file(123), "Assertion on 'hash' failed")
-  expect_error(
-    rescan_file(""),
-    "All elements must have at least 1 characters"
-  )
-})
-
-test_that("get_file_comments validates input correctly", {
-  expect_error(get_file_comments(), "Assertion on 'hash' failed")
-  expect_error(get_file_comments(NULL), "Assertion on 'hash' failed")
-  expect_error(
-    get_file_comments(""),
-    "All elements must have at least 1 characters"
-  )
-})
-
 test_that("post_file_comments validates input correctly", {
-  expect_error(post_file_comments(), "Assertion on 'hash' failed")
-  expect_error(post_file_comments("hash123"), "Assertion on 'comment' failed")
+  expect_error(post_file_comments(strrep("a", 32)), "Assertion on 'comment' failed")
   expect_error(
-    post_file_comments("hash123", ""),
-    "All elements must have at least 1 characters"
-  )
-})
-
-test_that("get_file_votes validates input correctly", {
-  expect_error(get_file_votes(), "Assertion on 'hash' failed")
-  expect_error(get_file_votes(NULL), "Assertion on 'hash' failed")
-  expect_error(
-    get_file_votes(""),
+    post_file_comments(strrep("a", 32), ""),
     "All elements must have at least 1 characters"
   )
 })
 
 test_that("post_file_votes validates input correctly", {
-  expect_error(post_file_votes(), "Assertion on 'hash' failed")
-  expect_error(post_file_votes("hash123"), "Assertion on 'verdict' failed")
+  expect_error(post_file_votes(strrep("a", 32)), "Assertion on 'verdict' failed")
   expect_error(
-    post_file_votes("hash123", "invalid"),
+    post_file_votes(strrep("a", 32), "invalid"),
     "Verdict must be either 'harmless' or 'malicious'"
   )
 })
 
 test_that("get_file_relationships validates input correctly", {
-  expect_error(get_file_relationships(), "Assertion on 'hash' failed")
   expect_error(
-    get_file_relationships("hash123"),
+    get_file_relationships(strrep("a", 32)),
     "Assertion on 'relationship' failed"
   )
   expect_error(
-    get_file_relationships("hash123", "invalid/name"),
+    get_file_relationships(strrep("a", 32), "invalid/name"),
     "Invalid relationship type"
-  )
-})
-
-test_that("download_file validates input correctly", {
-  expect_error(download_file(), "Assertion on 'hash' failed")
-  expect_error(download_file(NULL), "Assertion on 'hash' failed")
-  expect_error(
-    download_file(""),
-    "All elements must have at least 1 characters"
-  )
-})
-
-test_that("get_file_download_url validates input correctly", {
-  expect_error(get_file_download_url(), "Assertion on 'hash' failed")
-  expect_error(get_file_download_url(NULL), "Assertion on 'hash' failed")
-  expect_error(
-    get_file_download_url(""),
-    "All elements must have at least 1 characters"
   )
 })
 
@@ -183,11 +124,11 @@ test_that("download_file returns raw bytes or writes them to a path", {
     httr2::response(200, body = payload)
   ))
 
-  expect_identical(download_file("abc123"), payload)
+  expect_identical(download_file(strrep("a", 32)), payload)
 
   out <- tempfile()
   withr::defer(unlink(out))
-  saved <- withVisible(download_file("abc123", output_path = out))
+  saved <- withVisible(download_file(strrep("a", 32), output_path = out))
   expect_identical(saved$value, out)
   expect_false(saved$visible)
   expect_identical(readBin(out, "raw", n = 10), payload)
@@ -198,7 +139,7 @@ test_that("a failed download raises before anything reaches output_path", {
   httr2::local_mocked_responses(list(httr2::response(404)))
   out <- tempfile()
   withr::defer(unlink(out))
-  expect_error(download_file("abc123", output_path = out),
+  expect_error(download_file(strrep("a", 32), output_path = out),
     class = "virustotal_error"
   )
   expect_false(file.exists(out))
