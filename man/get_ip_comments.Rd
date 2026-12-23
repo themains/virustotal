@@ -9,7 +9,7 @@ get_ip_comments(ip = NULL, limit = NULL, cursor = NULL, ...)
 \arguments{
 \item{ip}{IP Address. String. Required.}
 
-\item{limit}{Maximum number of results. VirusTotal defaults to 10.}
+\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 

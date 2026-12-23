@@ -4,6 +4,13 @@
   Replace `get_behaviour_*` with `get_behavior_*`, `get_file_behaviour_*` with
   `get_file_behavior_*`, and `get_file_behaviours()` with `get_file_behaviors()`.
   The VirusTotal endpoints and returned data are unchanged.
+* The default throttle allows four requests per rolling minute, including
+  retries. Customize `virustotal.requests_per_minute` or set
+  `virustotal.throttle = FALSE`. A local daily limit is opt-in.
+* Reports honor an explicit `key` without requiring an environment key.
+  Pagination checks the page size and cursor before sending a request.
+* **Breaking changes.** Use `verdict` instead of `vote` in `post_domain_votes()`
+  and `post_ip_votes()`. Downloads to disk now return the supplied path invisibly.
 * URL operations reject whitespace-only URLs and identifiers before making a request.
 
 # virustotal 0.8.0

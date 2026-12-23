@@ -66,7 +66,7 @@ test_that("VIRUSTOTAL_API_KEY alone is honored, and wins over the old name", {
 test_that("API functions require API key", {
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = NA, VirustotalToken = NA))
 
-  expect_error(file_report("dummy_hash"), class = "virustotal_auth_error")
+  expect_error(file_report(strrep("a", 64)), class = "virustotal_auth_error")
   expect_error(ip_report("8.8.8.8"), class = "virustotal_auth_error")
   expect_error(domain_report("example.com"), class = "virustotal_auth_error")
 })

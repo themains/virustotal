@@ -2,7 +2,7 @@
 #'
 #' @param url_id URL or URL ID from VirusTotal
 #' @param relationship A VirusTotal relationship name such as `graphs`.
-#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
@@ -33,7 +33,7 @@ get_url_relationships <- function(url_id = NULL, relationship = NULL,
   path <- paste0("urls/", url_id, "/relationships/", relationship)
   res <- vt_get(
     path = path,
-    query = list(limit = limit, cursor = cursor), ...
+    query = page_query(limit, cursor), ...
   )
 
   res

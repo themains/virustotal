@@ -39,7 +39,7 @@ test_that("file_report validates input correctly", {
   expect_error(file_report(""), class = "virustotal_validation_error")
 
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = NA, VirustotalToken = NA))
-  expect_error(file_report("dummy_hash"), class = "virustotal_auth_error")
+  expect_error(file_report("dummy_hash"), class = "virustotal_validation_error")
 })
 
 test_that("rescan_file validates input correctly", {
@@ -187,8 +187,9 @@ test_that("download_file returns raw bytes or writes them to a path", {
 
   out <- tempfile()
   withr::defer(unlink(out))
-  msg <- download_file("abc123", output_path = out)
-  expect_match(msg, "File downloaded to:")
+  saved <- withVisible(download_file("abc123", output_path = out))
+  expect_identical(saved$value, out)
+  expect_false(saved$visible)
   expect_identical(readBin(out, "raw", n = 10), payload)
 })
 

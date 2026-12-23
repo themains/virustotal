@@ -9,7 +9,7 @@ get_file_behaviors(hash = NULL, limit = NULL, cursor = NULL, ...)
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256). Required.}
 
-\item{limit}{Maximum number of results. Omit to use the API default.}
+\item{limit}{Maximum number of results (positive integer). Omit to use the API default.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 

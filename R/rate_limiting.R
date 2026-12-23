@@ -1,12 +1,9 @@
 #' Rate Limiting for VirusTotal API
 #'
 #' @description
-#' Pacing is enforced by \code{httr2::req_throttle()} inside the shared
-#' request builder (see \code{vt_request}), tunable via
-#' \code{options(virustotal.requests_per_minute=)} and switchable via
-#' \code{options(virustotal.throttle=)}. What lives here is a passive log of
-#' request times, kept so \code{virustotal_info()} can report usage against
-#' the public API's 4-per-minute allowance.
+#' Authenticated requests share a rolling minute and a UTC calendar day
+#' within this R session. VirusTotal also counts requests from other clients.
+#' See the package options in \code{\link{virustotal}}.
 #'
 #' @name rate-limiting
 #' @keywords internal
@@ -22,6 +19,8 @@ init_rate_limit <- function() {
   .virustotal_state$requests <- numeric(0)
   .virustotal_state$window_size <- 60
   .virustotal_state$max_requests <- 4
+  .virustotal_state$day <- NULL
+  .virustotal_state$daily_used <- 0L
   .virustotal_state$initialized <- TRUE
 }
 
@@ -38,7 +37,7 @@ is_rate_limit_initialized <- function() {
 #' Record a performed request
 #'
 #' Records each HTTP response, including retries, and discards timestamps
-#' outside the current window. Enforcement is httr2's job.
+#' outside the current minute. The daily count resets separately.
 #'
 #' @return Invisible TRUE
 #' @keywords internal
@@ -47,7 +46,13 @@ record_request <- function() {
   if (!is_rate_limit_initialized()) {
     init_rate_limit()
   }
-  now <- as.numeric(Sys.time())
+  now <- quota_time()
+  day <- floor(now / 86400)
+  if (!identical(day, .virustotal_state$day)) {
+    .virustotal_state$day <- day
+    .virustotal_state$daily_used <- 0L
+  }
+  .virustotal_state$daily_used <- .virustotal_state$daily_used + 1L
   requests <- .virustotal_state$requests
   .virustotal_state$requests <- c(
     requests[requests > now - .virustotal_state$window_size], now
@@ -65,30 +70,31 @@ get_rate_limit_status <- function() {
     init_rate_limit()
   }
 
-  current_time <- as.numeric(Sys.time())
+  now <- quota_time()
+  window <- .virustotal_state$window_size
+  limit <- getOption("virustotal.requests_per_minute", .virustotal_state$max_requests)
+  daily <- getOption("virustotal.requests_per_day")
+  assert_count(limit, positive = TRUE, .var.name = "virustotal.requests_per_minute")
+  assert_count(daily, positive = TRUE, null.ok = TRUE, .var.name = "virustotal.requests_per_day")
 
-  window_size <- .virustotal_state$window_size %||% 60
-  # Read the pace at call time: a premium key that set
-  # virustotal.requests_per_minute = 1000 was otherwise reported against the
-  # public allowance, printing things like "used 10/4, remaining -6".
-  max_requests <- getOption(
-    "virustotal.requests_per_minute", .virustotal_state$max_requests %||% 4
-  )
-  requests <- .virustotal_state$requests %||% numeric(0)
-
-  window_start <- current_time - window_size
-  active_requests <- requests[requests > window_start]
+  times <- .virustotal_state$requests
+  active <- times[times > now - window]
+  used <- length(active)
+  # A caller may lower the limit while requests are still in the window.
+  wait <- if (used >= limit) active[used - limit + 1] + window - now else 0
+  day <- floor(now / 86400)
+  today <- if (identical(day, .virustotal_state$day)) .virustotal_state$daily_used else 0
 
   list(
-    requests_used = length(active_requests),
-    max_requests = max_requests,
-    window_size = window_size,
-    requests_remaining = max_requests - length(active_requests),
-    window_reset_time = if (length(active_requests) > 0) {
-      min(active_requests) + window_size
-    } else {
-      current_time
-    }
+    requests_used = used,
+    max_requests = limit,
+    window_size = window,
+    requests_remaining = max(0, limit - used),
+    wait = wait,
+    daily_used = today,
+    daily_limit = daily,
+    daily_remaining = if (is.null(daily)) Inf else max(0, daily - today),
+    seconds_to_midnight = (day + 1) * 86400 - now
   )
 }
 
@@ -101,4 +107,20 @@ get_rate_limit_status <- function() {
 reset_rate_limit <- function() {
   init_rate_limit()
   invisible(TRUE)
+}
+
+quota_time <- function() as.numeric(Sys.time())
+
+quota_sleep <- function(seconds) Sys.sleep(seconds)
+
+quota_delay <- function() {
+  if (!isTRUE(getOption("virustotal.throttle", TRUE))) return(0)
+  status <- get_rate_limit_status()
+  if (status$daily_remaining == 0) {
+    stop(virustotal_rate_limit_error(
+      "Daily request limit reached. The quota resets at midnight UTC.",
+      retry_after = ceiling(status$seconds_to_midnight)
+    ))
+  }
+  status$wait
 }

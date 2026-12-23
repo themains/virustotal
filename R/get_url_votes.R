@@ -1,7 +1,7 @@
 #' Retrieve votes for a URL
 #'
 #' @param url_id URL or URL ID from VirusTotal
-#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
@@ -26,7 +26,7 @@ get_url_votes <- function(url_id = NULL, limit = NULL, cursor = NULL, ...) {
 
   res <- vt_get(
     path = paste0("urls/", url_id, "/votes"),
-    query = list(limit = limit, cursor = cursor), ...
+    query = page_query(limit, cursor), ...
   )
 
   res

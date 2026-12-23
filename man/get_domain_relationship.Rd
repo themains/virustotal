@@ -18,7 +18,7 @@ identifies the VirusTotal domain object.}
 
 \item{relationship}{A VirusTotal relationship name (defaults to \code{subdomains} in R).}
 
-\item{limit}{Maximum number of results. VirusTotal defaults to 10.}
+\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 

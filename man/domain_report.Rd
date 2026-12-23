@@ -4,13 +4,15 @@
 \alias{domain_report}
 \title{Get Domain Report}
 \usage{
-domain_report(domain = NULL, ...)
+domain_report(domain = NULL, ..., key = vt_key())
 }
 \arguments{
 \item{domain}{Hostname or HTTP(S) URL. The full hostname, including any subdomain,
 identifies the VirusTotal domain object.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}}
+
+\item{key}{API key for this request. Defaults to the configured key.}
 }
 \value{
 A \code{virustotal_domain_report} object containing domain analysis

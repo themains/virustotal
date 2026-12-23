@@ -2,7 +2,7 @@
 #'
 #'
 #' @inheritParams domain_report
-#' @param limit Maximum number of results. Omit to use the API default.
+#' @param limit Maximum number of results (positive integer). Omit to use the API default.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
@@ -26,7 +26,7 @@ get_domain_votes <- function(domain = NULL, limit = NULL, cursor = NULL, ...) {
 
   res <- vt_get(
     path = paste0("domains/", domain, "/votes"),
-    query = list(limit = limit, cursor = cursor), ...
+    query = page_query(limit, cursor), ...
   )
 
   res

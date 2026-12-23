@@ -3,7 +3,7 @@
 #' Retrieves all behavior reports for a file from various sandboxes.
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256). Required.
-#' @param limit Maximum number of results. Omit to use the API default.
+#' @param limit Maximum number of results (positive integer). Omit to use the API default.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
@@ -29,7 +29,7 @@ get_file_behaviors <- function(hash = NULL, limit = NULL, cursor = NULL, ...) {
 
   res <- vt_get(
     path = paste0("files/", hash, "/behaviours"),
-    query = list(limit = limit, cursor = cursor),
+    query = page_query(limit, cursor),
     ...
   )
 

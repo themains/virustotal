@@ -2,7 +2,7 @@
 #'
 #'
 #' @inheritParams domain_report
-#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
@@ -27,7 +27,7 @@ get_domain_comments <- function(domain = NULL, limit = NULL, cursor = NULL, ...)
 
   res <- vt_get(
     path = paste0("domains/", domain, "/comments"),
-    query = list(limit = limit, cursor = cursor), ...
+    query = page_query(limit, cursor), ...
   )
 
   res

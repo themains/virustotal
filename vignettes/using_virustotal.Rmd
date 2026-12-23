@@ -141,13 +141,16 @@ network <- ip_info$data$attributes$network
 
 ### Rate Limiting, Retries and Timeouts
 
-The package paces itself to the public API's allowance (4 requests per
-minute) and retries transient failures (HTTP 429 and 503), honoring the
-server's `Retry-After` header. Four options control this:
+The default is four requests per rolling minute, including retries. The
+client retries HTTP 429 and 503 and caps the server's requested wait at 60
+seconds by default. These examples show how to customize the defaults.
+Daily limits are optional and reset at midnight UTC. The client counts only
+this R session, across all keys.
 
 ```{r options}
 options(
   virustotal.requests_per_minute = 1000, # premium keys can go faster
+  virustotal.requests_per_day = 500, # optional local daily cap
   virustotal.max_tries = 3, # attempts per request
   virustotal.timeout = 60, # seconds
   virustotal.throttle = TRUE # FALSE disables client-side pacing

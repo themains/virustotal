@@ -17,7 +17,7 @@ get_url_relationships(
 
 \item{relationship}{A VirusTotal relationship name such as \code{graphs}.}
 
-\item{limit}{Maximum number of results. VirusTotal defaults to 10.}
+\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 

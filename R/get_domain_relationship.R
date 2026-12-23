@@ -1,7 +1,7 @@
 #' Retrieve related object IDs for an Internet domain
 #'
 #' @inheritParams domain_report
-#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param relationship A VirusTotal relationship name (defaults to `subdomains` in R).
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
@@ -28,7 +28,7 @@ get_domain_relationship <- function(domain = NULL, relationship = "subdomains",
 
   res <- vt_get(
     path = paste0("domains/", domain, "/relationships/", relationship),
-    query = list(limit = limit, cursor = cursor), ...
+    query = page_query(limit, cursor), ...
   )
 
   res

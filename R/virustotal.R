@@ -15,20 +15,25 @@
 #'     server's \code{Retry-After} header. A finite non-negative number.
 #'     Default 60. Missing or invalid headers use httr2's backoff policy.}
 #'   \item{\code{virustotal.requests_per_minute}}{Client-side throttle.
-#'     Default 4, the public API allowance; premium keys can raise it.}
+#'     Default 4 in a rolling 60-second window.}
+#'   \item{\code{virustotal.requests_per_day}}{Optional daily limit. Disabled by default.
+#'     At the daily limit the client signals a \code{virustotal_rate_limit_error}
+#'     with the seconds until midnight UTC. Both limits apply to authenticated
+#'     responses across keys in this R session, including retries.}
 #'   \item{\code{virustotal.throttle}}{Set \code{FALSE} to disable the
 #'     client-side throttle entirely. Default \code{TRUE}.}
 #' }
 #'
 #' @importFrom httr2 request req_url_path req_headers_redacted req_user_agent req_timeout
-#' @importFrom httr2 req_error req_retry req_throttle req_url_query req_method
+#' @importFrom httr2 req_error req_retry req_url_query req_method
 #' @importFrom httr2 req_body_json req_body_form req_body_multipart req_perform
 #' @importFrom httr2 resp_status resp_header resp_body_string resp_body_raw url_parse
 #' @importFrom httr2 resp_retry_after
 #' @importFrom jsonlite fromJSON
 #' @importFrom curl form_file
 #' @importFrom openssl base64_encode
-#' @importFrom checkmate assert_character assert_file_exists assert_string test_number test_string
+#' @importFrom checkmate assert_character assert_count assert_file_exists assert_string
+#' @importFrom checkmate test_number test_string
 #' @importFrom rlang %||%
 #' @importFrom tools toTitleCase
 #' @importFrom utils packageVersion
@@ -83,14 +88,6 @@ vt_request <- function(path, key = vt_key()) {
       max(0, min(ra, max_retry_wait))
     }
   )
-  if (isTRUE(getOption("virustotal.throttle", TRUE))) {
-    req <- req_throttle(
-      req,
-      capacity = getOption("virustotal.requests_per_minute", 4),
-      fill_time_s = 60,
-      realm = "virustotal"
-    )
-  }
   req
 }
 
@@ -98,14 +95,28 @@ vt_redirect_status <- c(301L, 302L, 303L, 307L, 308L)
 
 vt_perform <- function(req, allow_redirect = FALSE) {
   authenticated <- !is.null(req$headers[["x-apikey"]])
-  recorded <- FALSE
+  # httr2's token bucket allows a fifth request after 15 seconds. Use the
+  # same rolling window for initial requests, retries and quota reporting.
+  if (authenticated) {
+    while ((delay <- quota_delay()) > 0) quota_sleep(delay)
+  }
+  attempts <- 0L
+  max_tries <- req$policies$retry_max_tries %||% 1
+  retry_after <- req$policies$retry_after %||% resp_retry_after
   req <- req_retry(
     req,
-    max_tries = req$policies$retry_max_tries %||% 1,
-    after = req$policies$retry_after,
+    max_tries = max_tries,
+    after = function(resp) {
+      delay <- retry_after(resp)
+      # httr2 also calls this on the last attempt, when no retry will occur.
+      if (!authenticated || attempts >= max_tries) return(delay)
+      wait <- quota_delay()
+      if (wait == 0) return(delay)
+      max(wait, delay, na.rm = TRUE)
+    },
     is_transient = function(resp) {
       if (authenticated) record_request()
-      recorded <<- TRUE
+      attempts <<- attempts + 1L
       resp_status(resp) %in% c(429, 503)
     }
   )
@@ -122,7 +133,7 @@ vt_perform <- function(req, allow_redirect = FALSE) {
     }
   )
   # Mocked responses bypass the retry callback but still need one log entry.
-  if (authenticated && !recorded) record_request()
+  if (authenticated && attempts == 0L) record_request()
   if (allow_redirect && resp_status(resp) %in% vt_redirect_status) return(resp)
   virustotal_check(resp)
   resp

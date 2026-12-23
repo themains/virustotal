@@ -22,7 +22,11 @@ honor HTTP 429/503 and their \code{Retry-After} header. Default 3.}
 server's \code{Retry-After} header. A finite non-negative number.
 Default 60. Missing or invalid headers use httr2's backoff policy.}
 \item{\code{virustotal.requests_per_minute}}{Client-side throttle.
-Default 4, the public API allowance; premium keys can raise it.}
+Default 4 in a rolling 60-second window.}
+\item{\code{virustotal.requests_per_day}}{Optional daily limit. Disabled by default.
+At the daily limit the client signals a \code{virustotal_rate_limit_error}
+with the seconds until midnight UTC. Both limits apply to authenticated
+responses across keys in this R session, including retries.}
 \item{\code{virustotal.throttle}}{Set \code{FALSE} to disable the
 client-side throttle entirely. Default \code{TRUE}.}
 }

@@ -75,12 +75,17 @@ tryCatch(
 #> VT said: Resource not found.
 ```
 
-The package defaults to 4 requests per minute. Daily quotas are enforced by
-VirusTotal. Premium keys can raise the request rate:
+By default, the client allows four requests in a rolling 60-second window.
+After four quick requests, the fifth waits until the oldest expires. Retries
+count too. To use a different rate, set
+`options(virustotal.requests_per_minute = 20)`. To manage pacing yourself,
+set `options(virustotal.throttle = FALSE)`.
 
-```{r}
-options(virustotal.requests_per_minute = 1000)
-```
+VirusTotal enforces the [public quota](https://docs.virustotal.com/reference/public-vs-premium-api)
+of 500 requests a day. To also stop locally at 500, set
+`options(virustotal.requests_per_day = 500)`. The local counter resets at
+midnight UTC and covers all keys in the current R session. Other processes
+can spend part of your quota.
 
 The [vignette](https://themains.github.io/virustotal/articles/using_virustotal.html)
 walks through the full surface:

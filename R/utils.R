@@ -77,6 +77,8 @@ virustotal_info <- function() {
   ))
   cat(sprintf("  Requests remaining: %d\n", rate_status$requests_remaining))
 
+  cat(sprintf("  Requests today (UTC): %d\n", rate_status$daily_used))
+
   # Environment info
   cat("\nEnvironment: ")
   if (is_safe_environment()) {
@@ -97,13 +99,19 @@ validate_relationship <- function(relationship) {
   }
 }
 
-validate_verdict <- function(verdict, parameter = "verdict") {
+validate_verdict <- function(verdict) {
   if (!test_string(verdict) || !verdict %in% c("harmless", "malicious")) {
     stop(virustotal_validation_error(
       message = "Verdict must be either 'harmless' or 'malicious'",
-      parameter = parameter,
+      parameter = "verdict",
       value = verdict
     ))
   }
   invisible(verdict)
+}
+
+page_query <- function(limit, cursor) {
+  assert_count(limit, positive = TRUE, null.ok = TRUE)
+  assert_string(cursor, min.chars = 1, null.ok = TRUE)
+  list(limit = limit, cursor = cursor)
 }

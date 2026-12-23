@@ -11,7 +11,7 @@ Invisible TRUE
 }
 \description{
 Records each HTTP response, including retries, and discards timestamps
-outside the current window. Enforcement is httr2's job.
+outside the current minute. The daily count resets separately.
 }
 \seealso{
 Other rate limiting:

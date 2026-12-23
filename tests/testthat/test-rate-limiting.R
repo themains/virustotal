@@ -54,18 +54,15 @@ test_that("the request log handles NULL/empty states gracefully", {
   reset_rate_limit()
 })
 
-test_that("requests carry a throttle policy unless the option disables it", {
-  req <- withr::with_options(
-    list(virustotal.throttle = TRUE),
-    vt_request("files/abc", key = "fake")
-  )
-  expect_false(is.null(req$policies$throttle))
-
-  req <- withr::with_options(
-    list(virustotal.throttle = FALSE),
-    vt_request("files/abc", key = "fake")
-  )
-  expect_null(req$policies$throttle)
+test_that("a lower limit waits for enough requests to expire unless disabled", {
+  reset_rate_limit()
+  withr::defer(reset_rate_limit())
+  local_mocked_bindings(quota_time = function() 100)
+  .virustotal_state$requests <- c(50, 75, 80)
+  withr::local_options(virustotal.throttle = TRUE, virustotal.requests_per_minute = 2)
+  expect_equal(quota_delay(), 35)
+  withr::local_options(virustotal.throttle = FALSE)
+  expect_equal(quota_delay(), 0)
 })
 
 test_that("a base64url identifier survives URL assembly verbatim", {

@@ -40,7 +40,7 @@ test_that("get_ip_votes validates input correctly", {
 
 test_that("post_ip_votes validates input correctly", {
   expect_error(post_ip_votes(), "Assertion on 'ip' failed")
-  expect_error(post_ip_votes("1.2.3.4"), "Assertion on 'vote' failed")
+  expect_error(post_ip_votes("1.2.3.4"), "Assertion on 'verdict' failed")
   expect_error(
     post_ip_votes("1.2.3.4", ""),
     "All elements must have at least 1 characters"
@@ -95,7 +95,7 @@ test_that("IP endpoints accept valid IPv4 and IPv6 and reject malformed addresse
   endpoints <- list(
     ip_report = list(), get_ip_info = list(), get_ip_comments = list(),
     get_ip_votes = list(), post_ip_comments = list(comment = "fixture"),
-    post_ip_votes = list(vote = "harmless"), rescan_ip = list()
+    post_ip_votes = list(verdict = "harmless"), rescan_ip = list()
   )
   valid <- c("0.0.0.0", "255.255.255.255", "::", "::1", "2001:db8::1",
              "1:2:3:4:5:6:7:8", "::ffff:192.0.2.1")

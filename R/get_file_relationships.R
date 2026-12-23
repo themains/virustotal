@@ -2,7 +2,7 @@
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256)
 #' @param relationship A VirusTotal relationship name such as `graphs`.
-#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
@@ -30,7 +30,7 @@ get_file_relationships <- function(hash = NULL, relationship = NULL,
 
   res <- vt_get(
     path = paste0("files/", hash, "/relationships/", relationship),
-    query = list(limit = limit, cursor = cursor), ...
+    query = page_query(limit, cursor), ...
   )
 
   res

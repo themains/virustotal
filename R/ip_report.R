@@ -4,6 +4,7 @@
 #' geolocation, ASN information, DNS resolutions, and detected URLs.
 #'
 #' @param ip a valid IPv4 or IPv6 address. Required.
+#' @param key API key for this request. Defaults to the configured key.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return list containing IP analysis results including geolocation,
@@ -22,16 +23,10 @@
 #' ip_report(ip = "8.8.8.8")
 #' ip_report(ip = "2001:4860:4860::8888")
 #' }
-ip_report <- function(ip = NULL, ...) {
+ip_report <- function(ip = NULL, ..., key = vt_key()) {
   ip <- sanitize_ip(ip)
 
-  if (!has_vt_key()) {
-    stop(virustotal_auth_error(
-      message = "Authentication failed. Please check your API key."
-    ))
-  }
-
-  res <- vt_get(path = paste0("ip_addresses/", ip), ...)
+  res <- vt_get(path = paste0("ip_addresses/", ip), key = key, ...)
 
   res
 }

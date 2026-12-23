@@ -1,7 +1,7 @@
 #' Add a vote for an IP address
 #'
 #' @param ip IP address. Required.
-#' @param vote Either `harmless` or `malicious`.
+#' @param verdict Either `harmless` or `malicious`.
 #' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return named list
@@ -15,18 +15,18 @@
 #'
 #' # Before calling the function, set the API key using set_key('api_key_here')
 #'
-#' post_ip_votes(ip = "64.233.160.0", vote = "malicious")
+#' post_ip_votes(ip = "64.233.160.0", verdict = "malicious")
 #' }
-post_ip_votes <- function(ip = NULL, vote = NULL, ...) {
+post_ip_votes <- function(ip = NULL, verdict = NULL, ...) {
   ip <- sanitize_ip(ip)
-  assert_character(vote, len = 1, any.missing = FALSE, min.chars = 1)
+  assert_character(verdict, len = 1, any.missing = FALSE, min.chars = 1)
 
-  validate_verdict(vote, "vote")
+  validate_verdict(verdict)
 
   vote_body <- list(
     data = list(
       type = "vote",
-      attributes = list(verdict = vote)
+      attributes = list(verdict = verdict)
     )
   )
 

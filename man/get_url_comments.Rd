@@ -9,7 +9,7 @@ get_url_comments(url_id = NULL, limit = NULL, cursor = NULL, ...)
 \arguments{
 \item{url_id}{URL or URL ID from VirusTotal}
 
-\item{limit}{Maximum number of results. VirusTotal defaults to 10.}
+\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 

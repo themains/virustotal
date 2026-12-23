@@ -4,6 +4,7 @@
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256). For analysis IDs returned
 #'   by scans, use \code{\link{get_analysis}}.
+#' @param key API key for this request. Defaults to the configured key.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}
 #'
 #' @return A \code{virustotal_file_report} object containing file analysis results
@@ -29,7 +30,7 @@
 #' # Work with the rich nested structure returned by v3 API
 #' print(report$data$attributes$last_analysis_stats)
 #' }
-file_report <- function(hash, ...) {
+file_report <- function(hash, ..., key = vt_key()) {
   # Handle missing argument first
   if (missing(hash)) {
     stop(virustotal_validation_error(
@@ -39,7 +40,6 @@ file_report <- function(hash, ...) {
     ))
   }
 
-  # Handle NULL and type validation before API key (for proper test precedence)
   if (is.null(hash)) {
     stop(virustotal_validation_error(
       message = "Hash cannot be NULL",
@@ -65,13 +65,6 @@ file_report <- function(hash, ...) {
     }
   )
 
-  # Check API key after basic validation
-  if (!has_vt_key()) {
-    stop(virustotal_auth_error(
-      message = "Authentication failed. Please check your API key."
-    ))
-  }
-
   # Validate hash format (basic check)
   # MD5, SHA1, or SHA256 lengths
   if (!grepl("^[a-fA-F0-9]+$", hash) ||
@@ -85,7 +78,7 @@ file_report <- function(hash, ...) {
 
   tryCatch(
     {
-      res <- vt_get(path = paste0("files/", hash), ...)
+      res <- vt_get(path = paste0("files/", hash), key = key, ...)
 
       # Return structured response
       virustotal_file_report(res)

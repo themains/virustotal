@@ -4,12 +4,9 @@
 \alias{rate-limiting}
 \title{Rate Limiting for VirusTotal API}
 \description{
-Pacing is enforced by \code{httr2::req_throttle()} inside the shared
-request builder (see \code{vt_request}), tunable via
-\code{options(virustotal.requests_per_minute=)} and switchable via
-\code{options(virustotal.throttle=)}. What lives here is a passive log of
-request times, kept so \code{virustotal_info()} can report usage against
-the public API's 4-per-minute allowance.
+Authenticated requests share a rolling minute and a UTC calendar day
+within this R session. VirusTotal also counts requests from other clients.
+See the package options in \code{\link{virustotal}}.
 }
 \seealso{
 Other rate limiting:

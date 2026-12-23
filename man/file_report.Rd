@@ -4,13 +4,15 @@
 \alias{file_report}
 \title{Get File Scan Report}
 \usage{
-file_report(hash, ...)
+file_report(hash, ..., key = vt_key())
 }
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256). For analysis IDs returned
 by scans, use \code{\link{get_analysis}}.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}}
+
+\item{key}{API key for this request. Defaults to the configured key.}
 }
 \value{
 A \code{virustotal_file_report} object containing file analysis results

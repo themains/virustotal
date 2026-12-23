@@ -72,7 +72,7 @@ test_that("get_domain_votes validates input correctly", {
 
 test_that("post_domain_votes validates input correctly", {
   expect_error(post_domain_votes(), "Assertion on 'domain' failed")
-  expect_error(post_domain_votes("example.com"), "Assertion on 'vote' failed")
+  expect_error(post_domain_votes("example.com"), "Assertion on 'verdict' failed")
   expect_error(
     post_domain_votes("example.com", ""),
     "All elements must have at least 1 characters"

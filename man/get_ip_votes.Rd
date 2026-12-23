@@ -9,7 +9,7 @@ get_ip_votes(ip = NULL, limit = NULL, cursor = NULL, ...)
 \arguments{
 \item{ip}{IP address. String. Required.}
 
-\item{limit}{Maximum number of results. Omit to use the API default.}
+\item{limit}{Maximum number of results (positive integer). Omit to use the API default.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 

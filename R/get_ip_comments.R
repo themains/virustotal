@@ -1,7 +1,7 @@
 #' Retrieve comments for an IP address
 #'
 #' @param ip IP Address. String. Required.
-#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param limit Maximum number of results (positive integer). VirusTotal defaults to 10.
 #' @param cursor Continuation token for the next page. Omit for the first page.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
@@ -23,7 +23,7 @@ get_ip_comments <- function(ip = NULL, limit = NULL, cursor = NULL, ...) {
 
   res <- vt_get(
     path = paste0("ip_addresses/", ip, "/comments"),
-    query = list(limit = limit, cursor = cursor), ...
+    query = page_query(limit, cursor), ...
   )
 
   res

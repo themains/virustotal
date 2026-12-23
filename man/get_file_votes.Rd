@@ -9,7 +9,7 @@ get_file_votes(hash = NULL, limit = NULL, cursor = NULL, ...)
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256)}
 
-\item{limit}{Maximum number of results. VirusTotal defaults to 10.}
+\item{limit}{Maximum number of results (positive integer). VirusTotal defaults to 10.}
 
 \item{cursor}{Continuation token for the next page. Omit for the first page.}
 

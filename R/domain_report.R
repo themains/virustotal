@@ -6,6 +6,7 @@
 #'
 #' @param domain Hostname or HTTP(S) URL. The full hostname, including any subdomain,
 #'   identifies the VirusTotal domain object.
+#' @param key API key for this request. Defaults to the configured key.
 #' @param \dots Additional arguments passed to \code{\link{vt_get}}
 #'
 #' @return A \code{virustotal_domain_report} object containing domain analysis
@@ -30,7 +31,7 @@
 #' print(report1)
 #' summary(report1)
 #' }
-domain_report <- function(domain = NULL, ...) {
+domain_report <- function(domain = NULL, ..., key = vt_key()) {
   # Handle NULL argument
   if (is.null(domain)) {
     stop(virustotal_validation_error(
@@ -40,7 +41,6 @@ domain_report <- function(domain = NULL, ...) {
     ))
   }
 
-  # Input validation with proper error handling (before API key for tests)
   tryCatch(
     {
       assert_character(domain, len = 1, any.missing = FALSE, min.chars = 1)
@@ -56,16 +56,9 @@ domain_report <- function(domain = NULL, ...) {
 
   domain <- sanitize_domain(domain)
 
-  # Check API key after all validation
-  if (!has_vt_key()) {
-    stop(virustotal_auth_error(
-      message = "Authentication failed. Please check your API key."
-    ))
-  }
-
   tryCatch(
     {
-      res <- vt_get(path = paste0("domains/", domain), ...)
+      res <- vt_get(path = paste0("domains/", domain), key = key, ...)
 
       # Return structured response
       virustotal_domain_report(res)

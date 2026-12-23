@@ -4,12 +4,14 @@
 \alias{ip_report}
 \title{Get IP Address Report}
 \usage{
-ip_report(ip = NULL, ...)
+ip_report(ip = NULL, ..., key = vt_key())
 }
 \arguments{
 \item{ip}{a valid IPv4 or IPv6 address. Required.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
+
+\item{key}{API key for this request. Defaults to the configured key.}
 }
 \value{
 list containing IP analysis results including geolocation,

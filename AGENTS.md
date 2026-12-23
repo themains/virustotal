@@ -63,7 +63,7 @@ R -e "pkgdown::build_site()"
    - Comments/votes: `post_file_comments.R`, `post_file_votes.R`, etc.
 
 ### Rate Limiting
-The package uses httr2 for throttling. The default rate is four requests per minute. The package tracks recent requests separately in `.virustotal_state`.
+The client checks the rolling request log before requests and retries. The default is four per minute. Users can adjust or disable pacing and opt into a daily limit.
 
 ### API Versions
 - HTTP requests use API v3 through `vt_get()`, `vt_post()`, and `vt_get_raw()`.

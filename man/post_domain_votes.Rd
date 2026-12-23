@@ -4,13 +4,13 @@
 \alias{post_domain_votes}
 \title{Add a vote for a hostname or domain}
 \usage{
-post_domain_votes(domain = NULL, vote = NULL, ...)
+post_domain_votes(domain = NULL, verdict = NULL, ...)
 }
 \arguments{
 \item{domain}{Hostname or HTTP(S) URL. The full hostname, including any subdomain,
 identifies the VirusTotal domain object.}
 
-\item{vote}{Either \code{harmless} or \code{malicious}.}
+\item{verdict}{Either \code{harmless} or \code{malicious}.}
 
 \item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
@@ -25,7 +25,7 @@ Add a vote for a hostname or domain
 
 # Before calling the function, set the API key using set_key('api_key_here')
 
-post_domain_votes("http://google.com", vote = "malicious")
+post_domain_votes("http://google.com", verdict = "malicious")
 }
 }
 \references{
