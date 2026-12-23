@@ -2,7 +2,7 @@
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256)
 #' @param comment Comment text to add
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing response data
 #'
@@ -29,7 +29,7 @@ post_file_comments <- function(hash = NULL, comment = NULL, ...) {
     type = "comment",
     attributes = list(text = comment)
   ))
-  res <- virustotal_POST(
+  res <- vt_post(
     path = paste0("files/", hash, "/comments"),
     body = comment_body, ...
   )

@@ -9,7 +9,7 @@ scan_url(url = NULL, ...)
 \arguments{
 \item{url}{URL to scan; string; required}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 list containing analysis details and ID

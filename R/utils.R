@@ -98,7 +98,7 @@ validate_relationship <- function(relationship) {
 }
 
 validate_verdict <- function(verdict, parameter = "verdict") {
-  if (!checkmate::test_string(verdict) || !verdict %in% c("harmless", "malicious")) {
+  if (!test_string(verdict) || !verdict %in% c("harmless", "malicious")) {
     stop(virustotal_validation_error(
       message = "Verdict must be either 'harmless' or 'malicious'",
       parameter = parameter,

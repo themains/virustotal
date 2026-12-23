@@ -2,7 +2,7 @@
 #'
 #' @inheritParams domain_report
 #' @param vote Either `harmless` or `malicious`.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return named list
 #'
@@ -31,7 +31,7 @@ post_domain_votes <- function(domain = NULL, vote = NULL, ...) {
     )
   )
 
-  res <- virustotal_POST(
+  res <- vt_post(
     path = paste0("domains/", domain, "/votes"),
     body = vote_body, ...
   )

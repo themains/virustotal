@@ -2,9 +2,9 @@
 #'
 #'
 #' @inheritParams domain_report
-#' @param limit  Number of entries. Integer. Optional.  Default is 10.
-#' @param cursor String. Optional.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param cursor Continuation token for the next page. Omit for the first page.
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return list containing domain comment data including comment text, authors, dates,
 #' and any associated metadata from the VirusTotal v3.0 API
@@ -25,7 +25,7 @@
 get_domain_comments <- function(domain = NULL, limit = NULL, cursor = NULL, ...) {
   domain <- sanitize_domain(domain)
 
-  res <- virustotal_GET(
+  res <- vt_get(
     path = paste0("domains/", domain, "/comments"),
     query = list(limit = limit, cursor = cursor), ...
   )

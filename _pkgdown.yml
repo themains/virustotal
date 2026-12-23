@@ -42,16 +42,16 @@ reference:
   - download_file
   - get_file_download_url
 
-- title: Sandbox behaviour
+- title: Sandbox behavior
   contents:
-  - get_file_behaviour_summary
-  - get_file_behaviour_mitre_trees
-  - get_file_behaviours
-  - get_behaviour_report
-  - get_behaviour_html
-  - get_behaviour_evtx
-  - get_behaviour_pcap
-  - get_behaviour_memdump
+  - get_file_behavior_summary
+  - get_file_behavior_mitre_trees
+  - get_file_behaviors
+  - get_behavior_report
+  - get_behavior_html
+  - get_behavior_evtx
+  - get_behavior_pcap
+  - get_behavior_memdump
 
 - title: Response classes
   contents:

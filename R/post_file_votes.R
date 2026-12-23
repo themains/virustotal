@@ -2,7 +2,7 @@
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256)
 #' @param verdict Vote verdict: "harmless" or "malicious"
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing response data
 #'
@@ -28,7 +28,7 @@ post_file_votes <- function(hash = NULL, verdict = NULL, ...) {
     type = "vote",
     attributes = list(verdict = verdict)
   ))
-  res <- virustotal_POST(
+  res <- vt_post(
     path = paste0("files/", hash, "/votes"),
     body = vote_body, ...
   )

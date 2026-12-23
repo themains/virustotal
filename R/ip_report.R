@@ -4,7 +4,7 @@
 #' geolocation, ASN information, DNS resolutions, and detected URLs.
 #'
 #' @param ip a valid IPv4 or IPv6 address. Required.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return list containing IP analysis results including geolocation,
 #' ASN information, DNS resolutions, detected URLs, and threat intelligence
@@ -31,7 +31,7 @@ ip_report <- function(ip = NULL, ...) {
     ))
   }
 
-  res <- virustotal_GET(path = paste0("ip_addresses/", ip), ...)
+  res <- vt_get(path = paste0("ip_addresses/", ip), ...)
 
   res
 }

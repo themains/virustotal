@@ -9,11 +9,11 @@ get_ip_votes(ip = NULL, limit = NULL, cursor = NULL, ...)
 \arguments{
 \item{ip}{IP address. String. Required.}
 
-\item{limit}{Number of entries. Integer. Optional.  Default is 10.}
+\item{limit}{Maximum number of results. Omit to use the API default.}
 
-\item{cursor}{String. Optional.}
+\item{cursor}{Continuation token for the next page. Omit for the first page.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 named list

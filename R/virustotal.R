@@ -28,7 +28,7 @@
 #' @importFrom jsonlite fromJSON
 #' @importFrom curl form_file
 #' @importFrom openssl base64_encode
-#' @importFrom checkmate assert_character assert_file_exists assert_numeric
+#' @importFrom checkmate assert_character assert_file_exists assert_string test_number test_string
 #' @importFrom rlang %||%
 #' @importFrom tools toTitleCase
 #' @importFrom utils packageVersion
@@ -64,7 +64,7 @@ vt_request <- function(path, key = vt_key()) {
   # response; its transience logic is independent of is_error.
   req <- req_error(req, is_error = function(resp) FALSE)
   max_retry_wait <- getOption("virustotal.max_retry_wait", 60)
-  if (!checkmate::test_number(max_retry_wait, lower = 0, finite = TRUE)) {
+  if (!test_number(max_retry_wait, lower = 0, finite = TRUE)) {
     stop(virustotal_validation_error(
       message = "virustotal.max_retry_wait must be a finite non-negative number",
       parameter = "virustotal.max_retry_wait", value = max_retry_wait
@@ -190,10 +190,7 @@ warn_ignored_dots <- function(...) {
 #' @return list
 #' @keywords internal
 
-# The HTTP-verb casing is deliberate and predates the lint standard; renaming
-# would churn every endpoint file and the test mocks for zero behavior.
-virustotal_GET <- function(path, query = list(), # nolint: object_name_linter.
-                           key = vt_key(), ...) {
+vt_get <- function(path, query = list(), key = vt_key(), ...) {
   warn_ignored_dots(...)
   req <- vt_request(path, key)
   if (length(query)) req <- req_url_query(req, !!!query)
@@ -218,9 +215,8 @@ virustotal_GET <- function(path, query = list(), # nolint: object_name_linter.
 #' @return list
 #' @keywords internal
 
-virustotal_POST <- function(path, body = NULL, query = list(), # nolint: object_name_linter.
-                            key = vt_key(),
-                            encode = "json", ...) {
+vt_post <- function(path, body = NULL, query = list(), key = vt_key(),
+                    encode = "json", ...) {
   warn_ignored_dots(...)
   req <- vt_request(path, key)
   if (length(query)) req <- req_url_query(req, !!!query)
@@ -251,7 +247,7 @@ virustotal_POST <- function(path, body = NULL, query = list(), # nolint: object_
 #' @param key A character string containing the VirusTotal API key.
 #' @return A raw vector.
 #' @keywords internal
-virustotal_GET_raw <- function(path, key = vt_key(), ...) { # nolint: object_name_linter.
+vt_get_raw <- function(path, key = vt_key(), ...) {
   warn_ignored_dots(...)
   req <- vt_request(path, key)
   for (hop in 0:10) {
@@ -259,7 +255,7 @@ virustotal_GET_raw <- function(path, key = vt_key(), ...) { # nolint: object_nam
     if (!resp_status(resp) %in% vt_redirect_status) return(resp_body_raw(resp))
 
     location <- resp_header(resp, "Location")
-    target <- if (checkmate::test_string(location, min.chars = 1)) {
+    target <- if (test_string(location, min.chars = 1)) {
       tryCatch(
         curl::curl_parse_url(location, baseurl = req$url, decode = FALSE, params = FALSE),
         error = function(e) NULL

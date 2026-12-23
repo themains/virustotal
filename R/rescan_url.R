@@ -4,7 +4,7 @@
 #' Returns an analysis ID for use with \code{\link{get_analysis}}.
 #'
 #' @param url_id URL or URL ID (base64 encoded URL without padding). Required.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing analysis details and ID
 #'
@@ -31,7 +31,7 @@ rescan_url <- function(url_id = NULL, ...) {
   url_id <- vt_url_id(trimws(url_id))
 
   path <- paste0("urls/", url_id, "/analyse")
-  res <- virustotal_POST(path = path, ...)
+  res <- vt_post(path = path, ...)
 
   structure(res, class = c("virustotal_response", "list"))
 }

@@ -9,7 +9,7 @@ get_file_download_url(hash = NULL, ...)
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256)}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 list containing download URL and metadata

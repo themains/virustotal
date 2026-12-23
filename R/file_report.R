@@ -4,7 +4,7 @@
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256). For analysis IDs returned
 #'   by scans, use \code{\link{get_analysis}}.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}
 #'
 #' @return A \code{virustotal_file_report} object containing file analysis results
 #'   including antivirus scans, file metadata, and threat detection information
@@ -85,7 +85,7 @@ file_report <- function(hash, ...) {
 
   tryCatch(
     {
-      res <- virustotal_GET(path = paste0("files/", hash), ...)
+      res <- vt_get(path = paste0("files/", hash), ...)
 
       # Return structured response
       virustotal_file_report(res)

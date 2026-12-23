@@ -203,11 +203,11 @@ test_that("a failed download raises before anything reaches output_path", {
   expect_false(file.exists(out))
 })
 
-test_that("behaviour artifact endpoints return raw bodies", {
+test_that("behavior artifact endpoints return raw bodies", {
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = strrep("a", 64)))
   payload <- charToRaw("<html></html>")
   httr2::local_mocked_responses(list(httr2::response(200, body = payload)))
-  expect_identical(get_behaviour_html("id_sandbox"), payload)
+  expect_identical(get_behavior_html("id_sandbox"), payload)
 })
 
 test_that("binary downloads follow signed HTTPS locations without the API key", {

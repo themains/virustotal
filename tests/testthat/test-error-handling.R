@@ -83,7 +83,7 @@ test_that("a transport failure surfaces as a virustotal_error", {
         httr2::req_retry(max_tries = 1, retry_on_failure = FALSE)
     }
   )
-  e <- tryCatch(virustotal_GET("files/x"), error = function(e) e)
+  e <- tryCatch(vt_get("files/x"), error = function(e) e)
   expect_s3_class(e, "virustotal_error")
   expect_match(conditionMessage(e), "Could not reach VirusTotal")
 })
@@ -92,14 +92,14 @@ test_that("an empty or non-JSON 200 body becomes a virustotal_error", {
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = strrep("a", 64)))
 
   httr2::local_mocked_responses(list(httr2::response(200)))
-  e <- tryCatch(virustotal_GET("files/x"), error = function(e) e)
+  e <- tryCatch(vt_get("files/x"), error = function(e) e)
   expect_s3_class(e, "virustotal_error")
   expect_match(conditionMessage(e), "empty response body")
 
   httr2::local_mocked_responses(list(
     httr2::response(200, body = charToRaw("<html>gateway</html>"))
   ))
-  e <- tryCatch(virustotal_GET("files/x"), error = function(e) e)
+  e <- tryCatch(vt_get("files/x"), error = function(e) e)
   expect_s3_class(e, "virustotal_error")
   expect_match(conditionMessage(e), "not JSON")
 })
@@ -110,8 +110,8 @@ test_that("ignored dots warn instead of vanishing", {
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = strrep("a", 64)))
   ok <- httr2::response(200, body = charToRaw('{"data": []}'))
   httr2::local_mocked_responses(list(ok, ok))
-  expect_warning(virustotal_GET("files/x", cursors = "typo"), "Ignoring argument")
-  expect_no_warning(virustotal_GET("files/x"))
+  expect_warning(vt_get("files/x", cursors = "typo"), "Ignoring argument")
+  expect_no_warning(vt_get("files/x"))
 })
 
 test_that("authentication and permission errors retain distinct messages and HTTP details", {

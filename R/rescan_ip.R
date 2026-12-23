@@ -4,7 +4,7 @@
 #' Returns an analysis ID for use with \code{\link{get_analysis}}.
 #'
 #' @param ip IP address to rescan (IPv4 or IPv6). Required.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing analysis details and ID
 #'
@@ -28,7 +28,7 @@
 rescan_ip <- function(ip = NULL, ...) {
   ip <- sanitize_ip(ip)
 
-  res <- virustotal_POST(path = paste0("ip_addresses/", ip, "/analyse"), ...)
+  res <- vt_post(path = paste0("ip_addresses/", ip, "/analyse"), ...)
 
   # Return structured response
   structure(res, class = c("virustotal_response", "list"))

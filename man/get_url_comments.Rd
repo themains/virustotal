@@ -9,11 +9,11 @@ get_url_comments(url_id = NULL, limit = NULL, cursor = NULL, ...)
 \arguments{
 \item{url_id}{URL or URL ID from VirusTotal}
 
-\item{limit}{Number of comments to retrieve. Optional.}
+\item{limit}{Maximum number of results. VirusTotal defaults to 10.}
 
-\item{cursor}{String for pagination. Optional.}
+\item{cursor}{Continuation token for the next page. Omit for the first page.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 list containing URL comments

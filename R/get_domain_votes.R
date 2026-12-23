@@ -2,9 +2,9 @@
 #'
 #'
 #' @inheritParams domain_report
-#' @param limit  Number of entries. Integer. Optional.  Default is 10.
-#' @param cursor String. Optional.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param limit Maximum number of results. Omit to use the API default.
+#' @param cursor Continuation token for the next page. Omit for the first page.
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return named list
 #'
@@ -24,7 +24,7 @@
 get_domain_votes <- function(domain = NULL, limit = NULL, cursor = NULL, ...) {
   domain <- sanitize_domain(domain)
 
-  res <- virustotal_GET(
+  res <- vt_get(
     path = paste0("domains/", domain, "/votes"),
     query = list(limit = limit, cursor = cursor), ...
   )

@@ -2,9 +2,9 @@
 #'
 #' @param url_id URL or URL ID from VirusTotal
 #' @param relationship A VirusTotal relationship name such as `graphs`.
-#' @param limit Number of relationships to retrieve. Optional.
-#' @param cursor String for pagination. Optional.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param cursor Continuation token for the next page. Omit for the first page.
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return A list containing the IDs and types of the related objects.
 #'
@@ -31,7 +31,7 @@ get_url_relationships <- function(url_id = NULL, relationship = NULL,
   url_id <- vt_url_id(url_id)
 
   path <- paste0("urls/", url_id, "/relationships/", relationship)
-  res <- virustotal_GET(
+  res <- vt_get(
     path = path,
     query = list(limit = limit, cursor = cursor), ...
   )

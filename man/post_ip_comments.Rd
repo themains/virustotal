@@ -11,7 +11,7 @@ post_ip_comments(ip = NULL, comment = NULL, ...)
 
 \item{comment}{Comment. Required.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 named list

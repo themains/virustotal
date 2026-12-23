@@ -1,9 +1,9 @@
 #' Retrieve comments for a URL
 #'
 #' @param url_id URL or URL ID from VirusTotal
-#' @param limit Number of comments to retrieve. Optional.
-#' @param cursor String for pagination. Optional.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param cursor Continuation token for the next page. Omit for the first page.
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return list containing URL comments
 #'
@@ -24,7 +24,7 @@ get_url_comments <- function(url_id = NULL, limit = NULL, cursor = NULL, ...) {
 
   url_id <- vt_url_id(url_id)
 
-  res <- virustotal_GET(
+  res <- vt_get(
     path = paste0("urls/", url_id, "/comments"),
     query = list(limit = limit, cursor = cursor), ...
   )

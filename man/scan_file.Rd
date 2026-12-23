@@ -9,7 +9,7 @@ scan_file(file_path, ...)
 \arguments{
 \item{file_path}{Required; Path to the file to be scanned}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}}
 }
 \value{
 A \code{virustotal_file_scan} object with analysis ID and links

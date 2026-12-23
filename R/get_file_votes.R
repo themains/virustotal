@@ -1,9 +1,9 @@
 #' Retrieve votes for a file
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256)
-#' @param limit Number of votes to retrieve. Integer. Optional. Default is 10.
-#' @param cursor String for pagination. Optional.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param cursor Continuation token for the next page. Omit for the first page.
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return list containing file votes
 #'
@@ -23,7 +23,7 @@ get_file_votes <- function(hash = NULL, limit = NULL, cursor = NULL, ...) {
   # Validate hash using checkmate
   assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
 
-  res <- virustotal_GET(
+  res <- vt_get(
     path = paste0("files/", hash, "/votes"),
     query = list(limit = limit, cursor = cursor), ...
   )

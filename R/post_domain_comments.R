@@ -2,7 +2,7 @@
 #'
 #' @inheritParams domain_report
 #' @param comment comment text. Required. Words starting with # become tags.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return named list
 #' @export
@@ -28,7 +28,7 @@ post_domain_comments <- function(domain = NULL, comment = NULL, ...) {
     )
   )
 
-  res <- virustotal_POST(
+  res <- vt_post(
     path = paste0("domains/", domain, "/comments"),
     body = comment_body, ...
   )

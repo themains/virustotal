@@ -9,7 +9,7 @@ ip_report(ip = NULL, ...)
 \arguments{
 \item{ip}{a valid IPv4 or IPv6 address. Required.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 list containing IP analysis results including geolocation,

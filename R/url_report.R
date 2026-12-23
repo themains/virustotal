@@ -3,7 +3,7 @@
 #' Retrieve a scan report for a given URL or URL ID from VirusTotal.
 #'
 #' @param url_id URL or URL ID from VirusTotal. String. Required.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return list containing URL analysis results including scan details,
 #' detection information, and metadata
@@ -31,7 +31,7 @@ url_report <- function(url_id = NULL, ...) {
 
   url_id <- vt_url_id(url_id)
 
-  res <- virustotal_GET(path = paste0("urls/", url_id), ...)
+  res <- vt_get(path = paste0("urls/", url_id), ...)
 
   res
 }

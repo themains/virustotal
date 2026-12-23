@@ -7,7 +7,7 @@
 get_file_upload_url(...)
 }
 \arguments{
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 list containing upload URL and other metadata

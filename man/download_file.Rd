@@ -11,11 +11,13 @@ download_file(hash = NULL, output_path = NULL, ...)
 
 \item{output_path}{Local path to save the downloaded file. Optional.}
 
-\item{\dots}{Ignored. Configure requests with the package options
+\item{\dots}{Pass \code{key} to override the configured API key. Other arguments are ignored.
+Configure requests with the package options
 instead (see \code{\link{virustotal}}).}
 }
 \value{
-Raw file content or saves file to specified path
+A raw vector when \code{output_path} is omitted. Otherwise, a string
+confirming where the file was saved.
 }
 \description{
 Download a file from VirusTotal

@@ -24,5 +24,5 @@ get_ip_info <- function(ip = NULL, ..., key = vt_key()) {
   ip <- sanitize_ip(ip)
 
   warn_ignored_dots(...)
-  virustotal_GET(paste0("ip_addresses/", ip), key = key)
+  vt_get(paste0("ip_addresses/", ip), key = key)
 }

@@ -6,7 +6,7 @@
 #'
 #' @param domain Hostname or HTTP(S) URL. The full hostname, including any subdomain,
 #'   identifies the VirusTotal domain object.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}
 #'
 #' @return A \code{virustotal_domain_report} object containing domain analysis
 #'   results including WHOIS data, DNS resolutions, detected URLs, categories,
@@ -65,7 +65,7 @@ domain_report <- function(domain = NULL, ...) {
 
   tryCatch(
     {
-      res <- virustotal_GET(path = paste0("domains/", domain), ...)
+      res <- vt_get(path = paste0("domains/", domain), ...)
 
       # Return structured response
       virustotal_domain_report(res)

@@ -33,8 +33,8 @@ use_capture <- function(cap, env = parent.frame()) {
     .local_envir = env
   )
   testthat::local_mocked_bindings(
-    virustotal_GET = cap$get,
-    virustotal_POST = cap$post,
+    vt_get = cap$get,
+    vt_post = cap$post,
     .package = "virustotal", .env = env
   )
 }

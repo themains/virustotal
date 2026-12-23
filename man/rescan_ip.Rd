@@ -9,7 +9,7 @@ rescan_ip(ip = NULL, ...)
 \arguments{
 \item{ip}{IP address to rescan (IPv4 or IPv6). Required.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 list containing analysis details and ID

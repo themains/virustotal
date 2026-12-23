@@ -1,10 +1,10 @@
 #' Retrieve related object IDs for an Internet domain
 #'
 #' @inheritParams domain_report
-#' @param limit  Number of entries. Integer. Optional.  Default is 10.
-#' @param cursor String. Optional.
-#' @param relationship A VirusTotal relationship name such as `subdomains`.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_GET}}.
+#' @param limit Maximum number of results. VirusTotal defaults to 10.
+#' @param cursor Continuation token for the next page. Omit for the first page.
+#' @param relationship A VirusTotal relationship name (defaults to `subdomains` in R).
+#' @param \dots Additional arguments passed to \code{\link{vt_get}}.
 #'
 #' @return A list containing the IDs and types of the related objects.
 #'
@@ -26,7 +26,7 @@ get_domain_relationship <- function(domain = NULL, relationship = "subdomains",
   domain <- sanitize_domain(domain)
   validate_relationship(relationship)
 
-  res <- virustotal_GET(
+  res <- vt_get(
     path = paste0("domains/", domain, "/relationships/", relationship),
     query = list(limit = limit, cursor = cursor), ...
   )

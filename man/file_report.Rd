@@ -10,7 +10,7 @@ file_report(hash, ...)
 \item{hash}{File hash (MD5, SHA1, or SHA256). For analysis IDs returned
 by scans, use \code{\link{get_analysis}}.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}}
 }
 \value{
 A \code{virustotal_file_report} object containing file analysis results

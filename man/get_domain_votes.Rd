@@ -10,11 +10,11 @@ get_domain_votes(domain = NULL, limit = NULL, cursor = NULL, ...)
 \item{domain}{Hostname or HTTP(S) URL. The full hostname, including any subdomain,
 identifies the VirusTotal domain object.}
 
-\item{limit}{Number of entries. Integer. Optional.  Default is 10.}
+\item{limit}{Maximum number of results. Omit to use the API default.}
 
-\item{cursor}{String. Optional.}
+\item{cursor}{Continuation token for the next page. Omit for the first page.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 named list

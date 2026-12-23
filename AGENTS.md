@@ -48,11 +48,11 @@ R -e "pkgdown::build_site()"
 
 ### Core Components
 
-1. **Authentication**: `R/set_key.R` - Manages API key storage in environment variable `VirustotalToken`
+1. **Authentication**: `R/set_key.R` - Manages API key storage in `VIRUSTOTAL_API_KEY` and `VirustotalToken`
 
 2. **HTTP Layer**: `R/virustotal.R` - Contains base GET/POST functions:
-   - `virustotal_GET()`, `virustotal_POST()` for v3 API
-   - `rate_limit()` enforces 4 requests/minute limit
+   - `vt_get()`, `vt_post()` for v3 API
+   - `vt_request()` configures the client throttle
    - `virustotal_check()` handles response validation
 
 3. **API Endpoints**: Individual R files for each API endpoint:
@@ -60,13 +60,13 @@ R -e "pkgdown::build_site()"
    - URL operations: `scan_url.R`, `url_report.R`
    - IP operations: `ip_report.R`, `get_ip_info.R`, `get_ip_votes.R`, etc.
    - Domain operations: `domain_report.R`, `get_domain_info.R`, etc.
-   - Comments/votes: `post_comments.R`, `add_comments.R`, etc.
+   - Comments/votes: `post_file_comments.R`, `post_file_votes.R`, etc.
 
 ### Rate Limiting
-The package implements automatic rate limiting via environment variable `VT_RATE_LIMIT` that tracks request count and timing to enforce VirusTotal's 4 requests/minute limit.
+The package uses httr2 for throttling. The default rate is four requests per minute. The package tracks recent requests separately in `.virustotal_state`.
 
 ### API Versions
-- All functions use v3 API (`virustotal_*` functions)
+- HTTP requests use API v3 through `vt_get()`, `vt_post()`, and `vt_get_raw()`.
 - v3 API uses `x-apikey` header for authentication
 
 ## Testing Notes

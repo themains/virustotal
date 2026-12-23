@@ -4,7 +4,7 @@
 #' can be used to retrieve the analysis using \code{\link{get_analysis}}.
 #'
 #' @param url URL to scan; string; required
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing analysis details and ID
 #'
@@ -23,7 +23,7 @@
 scan_url <- function(url = NULL, ...) {
   assert_url_input(url)
 
-  res <- virustotal_POST(
+  res <- vt_post(
     path = "urls", body = list(url = url),
     encode = "form", ...
   )

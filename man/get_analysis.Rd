@@ -9,7 +9,7 @@ get_analysis(id = NULL, ...)
 \arguments{
 \item{id}{Analysis ID (character string). Required.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 list containing analysis results including status and detection stats

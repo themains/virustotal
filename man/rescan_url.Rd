@@ -9,7 +9,7 @@ rescan_url(url_id = NULL, ...)
 \arguments{
 \item{url_id}{URL or URL ID (base64 encoded URL without padding). Required.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 list containing analysis details and ID

@@ -2,7 +2,7 @@
 #'
 #' @param ip IP address. Required.
 #' @param vote Either `harmless` or `malicious`.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return named list
 #' @export
@@ -30,7 +30,7 @@ post_ip_votes <- function(ip = NULL, vote = NULL, ...) {
     )
   )
 
-  res <- virustotal_POST(
+  res <- vt_post(
     path = paste0("ip_addresses/", ip, "/votes"),
     body = vote_body, ...
   )

@@ -11,7 +11,7 @@ post_ip_votes(ip = NULL, vote = NULL, ...)
 
 \item{vote}{Either \code{harmless} or \code{malicious}.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 named list

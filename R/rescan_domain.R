@@ -4,7 +4,7 @@
 #' Returns an analysis ID for use with \code{\link{get_analysis}}.
 #'
 #' @inheritParams domain_report
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing analysis details and ID
 #'
@@ -25,7 +25,7 @@
 rescan_domain <- function(domain = NULL, ...) {
   domain <- sanitize_domain(domain)
 
-  res <- virustotal_POST(path = paste0("domains/", domain, "/analyse"), ...)
+  res <- vt_post(path = paste0("domains/", domain, "/analyse"), ...)
 
   # Return structured response
   structure(res, class = c("virustotal_response", "list"))

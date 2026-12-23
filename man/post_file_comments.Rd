@@ -11,7 +11,7 @@ post_file_comments(hash = NULL, comment = NULL, ...)
 
 \item{comment}{Comment text to add}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 list containing response data

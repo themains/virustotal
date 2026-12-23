@@ -9,7 +9,7 @@ rescan_file(hash = NULL, ...)
 \arguments{
 \item{hash}{File hash (MD5, SHA1, or SHA256) or file ID. Required.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 list containing analysis details and ID

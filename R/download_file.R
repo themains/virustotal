@@ -2,10 +2,12 @@
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256)
 #' @param output_path Local path to save the downloaded file. Optional.
-#' @param \dots Ignored. Configure requests with the package options
+#' @param \dots Pass `key` to override the configured API key. Other arguments are ignored.
+#'   Configure requests with the package options
 #'   instead (see \code{\link{virustotal}}).
 #'
-#' @return Raw file content or saves file to specified path
+#' @return A raw vector when `output_path` is omitted. Otherwise, a string
+#'   confirming where the file was saved.
 #'
 #' @export
 #'
@@ -25,16 +27,15 @@
 download_file <- function(hash = NULL, output_path = NULL, ...) {
   assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
 
-  if (!is.null(output_path)) {
-    assert_character(output_path, len = 1, any.missing = FALSE, min.chars = 1)
-  }
+  path <- paste0("files/", hash, "/download")
+  download_bytes(path, output_path, "File downloaded to:", ...)
+}
 
-  raw_body <- virustotal_GET_raw(paste0("files/", hash, "/download"), ...)
+download_bytes <- function(path, output_path, confirmation, ...) {
+  assert_string(output_path, min.chars = 1, null.ok = TRUE)
+  content <- vt_get_raw(path, ...)
+  if (is.null(output_path)) return(content)
 
-  if (!is.null(output_path)) {
-    writeBin(raw_body, output_path)
-    paste("File downloaded to:", output_path)
-  } else {
-    raw_body
-  }
+  writeBin(content, output_path)
+  paste(confirmation, output_path)
 }

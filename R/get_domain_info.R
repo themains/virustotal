@@ -24,5 +24,5 @@ get_domain_info <- function(domain = NULL, ..., key = vt_key()) {
   domain <- sanitize_domain(domain)
 
   warn_ignored_dots(...)
-  virustotal_GET(paste0("domains/", domain), key = key)
+  vt_get(paste0("domains/", domain), key = key)
 }

@@ -7,7 +7,7 @@
 #' ID with \code{\link{get_analysis}}.
 #'
 #' @param file_path Required; Path to the file to be scanned
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}
 #'
 #' @return A \code{virustotal_file_scan} object with analysis ID and links
 #'
@@ -48,7 +48,7 @@ scan_file <- function(file_path, ...) {
         url <- if (is.list(upload)) upload$data else NULL
         res <- vt_upload_file(file_path, url, ...)
       } else {
-        res <- virustotal_POST(
+        res <- vt_post(
           path = "files",
           body = list(file = form_file(file_path)),
           encode = "multipart",
@@ -72,7 +72,7 @@ scan_file <- function(file_path, ...) {
 }
 
 vt_upload_file <- function(file_path, url, key = vt_key(), ...) {
-  parsed <- if (checkmate::test_string(url, min.chars = 1)) {
+  parsed <- if (test_string(url, min.chars = 1)) {
     tryCatch(url_parse(url), error = function(e) NULL)
   }
   origin <- url_parse(vt_base_url)
@@ -82,7 +82,7 @@ vt_upload_file <- function(file_path, url, key = vt_key(), ...) {
     parsed <- url_parse(url)
   }
   if (is.null(parsed) || !identical(parsed$scheme, "https") ||
-        !checkmate::test_string(parsed$hostname, min.chars = 1) ||
+        !test_string(parsed$hostname, min.chars = 1) ||
         !is.null(parsed$username) || !is.null(parsed$password) ||
         !is.null(parsed$fragment)) {
     stop(virustotal_error("VirusTotal returned an invalid HTTPS upload URL."))

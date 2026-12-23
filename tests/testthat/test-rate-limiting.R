@@ -97,7 +97,7 @@ test_that("a 429 response surfaces as a rate-limit error, not httr2's own", {
     httr2::response(429, headers = list(`retry-after` = "7"))
   ))
   e <- tryCatch(
-    virustotal_GET("files/abc", key = "fake"),
+    vt_get("files/abc", key = "fake"),
     error = function(e) e
   )
   expect_s3_class(e, "virustotal_rate_limit_error")
@@ -112,7 +112,7 @@ test_that("a mocked success flows through the full GET path", {
       body = charToRaw('{"data": {"id": "x"}}')
     )
   ))
-  res <- virustotal_GET("files/abc", key = "fake")
+  res <- vt_get("files/abc", key = "fake")
   expect_equal(res$data$id, "x")
 })
 
@@ -135,7 +135,7 @@ test_that("a request that reached the API is logged even when it failed", {
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = strrep("a", 64)))
   reset_rate_limit()
   httr2::local_mocked_responses(list(httr2::response(404)))
-  expect_error(virustotal_GET("files/x"), class = "virustotal_error")
+  expect_error(vt_get("files/x"), class = "virustotal_error")
   expect_equal(get_rate_limit_status()$requests_used, 1)
   reset_rate_limit()
 })

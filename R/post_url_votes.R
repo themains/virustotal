@@ -2,7 +2,7 @@
 #'
 #' @param url_id URL or URL ID from VirusTotal
 #' @param verdict Vote verdict: "harmless" or "malicious"
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing response data
 #'
@@ -29,7 +29,7 @@ post_url_votes <- function(url_id = NULL, verdict = NULL, ...) {
     type = "vote",
     attributes = list(verdict = verdict)
   ))
-  res <- virustotal_POST(
+  res <- vt_post(
     path = paste0("urls/", url_id, "/votes"),
     body = vote_body, ...
   )

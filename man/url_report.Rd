@@ -9,7 +9,7 @@ url_report(url_id = NULL, ...)
 \arguments{
 \item{url_id}{URL or URL ID from VirusTotal. String. Required.}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_GET}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_get}}.}
 }
 \value{
 list containing URL analysis results including scan details,

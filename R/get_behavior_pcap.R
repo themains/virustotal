@@ -1,0 +1,33 @@
+#' Get Behavior PCAP File
+#'
+#' Retrieves the PCAP (network capture) file from a sandbox analysis.
+#'
+#' @param sandbox_id Sandbox report ID (character string). Required.
+#' @param output_path Local path to save the PCAP file. Optional.
+#' @param \dots Pass `key` to override the configured API key. Other arguments are ignored.
+#'   Configure requests with the package options
+#'   instead (see \code{\link{virustotal}}).
+#'
+#' @return A raw vector when `output_path` is omitted. Otherwise, a string
+#'   confirming where the file was saved.
+#'
+#' @export
+#'
+#' @references \url{https://docs.virustotal.com/reference}
+#'
+#' @seealso \code{\link{set_key}} for setting the API key,
+#'   \code{\link{get_behavior_report}} for JSON report
+#'
+#' @examples \dontrun{
+#'
+#' # Before calling the function, set the API key using set_key('api_key_here')
+#'
+#' pcap <- get_behavior_pcap(sandbox_id = 'hash_sandboxname')
+#' get_behavior_pcap(
+#'   sandbox_id = 'hash_sandboxname',
+#'   output_path = '/tmp/capture.pcap'
+#' )
+#' }
+get_behavior_pcap <- function(sandbox_id = NULL, output_path = NULL, ...) {
+  download_behavior_artifact(sandbox_id, "pcap", output_path, "PCAP file", ...)
+}

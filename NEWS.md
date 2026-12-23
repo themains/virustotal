@@ -1,5 +1,9 @@
 # virustotal (development version)
 
+* **Breaking change.** The eight sandbox functions use American English.
+  Replace `get_behaviour_*` with `get_behavior_*`, `get_file_behaviour_*` with
+  `get_file_behavior_*`, and `get_file_behaviours()` with `get_file_behaviors()`.
+  The VirusTotal endpoints and returned data are unchanged.
 * URL operations reject whitespace-only URLs and identifiers before making a request.
 
 # virustotal 0.8.0
@@ -129,7 +133,7 @@
 
 * **Analysis Endpoint**: Added `get_analysis()` to retrieve analysis results by ID.
 
-* **File Behaviour Endpoints**: New functions for sandbox analysis:
+* **File Behavior Endpoints**: New functions for sandbox analysis:
     - `get_file_behaviour_summary()`: Summary of all behavior reports
     - `get_file_behaviour_mitre_trees()`: MITRE ATT&CK technique mappings
     - `get_file_behaviours()`: All behavior reports for a file

@@ -2,7 +2,7 @@
 #'
 #' @param ip IP address. Required.
 #' @param comment Comment. Required.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return named list
 #' @export
@@ -28,7 +28,7 @@ post_ip_comments <- function(ip = NULL, comment = NULL, ...) {
     )
   )
 
-  res <- virustotal_POST(
+  res <- vt_post(
     path = paste0("ip_addresses/", ip, "/comments"),
     body = comment_body, ...
   )

@@ -11,7 +11,7 @@ post_url_votes(url_id = NULL, verdict = NULL, ...)
 
 \item{verdict}{Vote verdict: "harmless" or "malicious"}
 
-\item{\dots}{Additional arguments passed to \code{\link{virustotal_POST}}.}
+\item{\dots}{Additional arguments passed to \code{\link{vt_post}}.}
 }
 \value{
 list containing response data

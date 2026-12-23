@@ -4,7 +4,7 @@
 #' Returns an analysis ID for use with \code{\link{get_analysis}}.
 #'
 #' @param hash File hash (MD5, SHA1, or SHA256) or file ID. Required.
-#' @param \dots Additional arguments passed to \code{\link{virustotal_POST}}.
+#' @param \dots Additional arguments passed to \code{\link{vt_post}}.
 #'
 #' @return list containing analysis details and ID
 #'
@@ -23,7 +23,7 @@
 rescan_file <- function(hash = NULL, ...) {
   assert_character(hash, len = 1, any.missing = FALSE, min.chars = 1)
 
-  res <- virustotal_POST(path = paste0("files/", hash, "/analyse"), ...)
+  res <- vt_post(path = paste0("files/", hash, "/analyse"), ...)
 
   res
 }
