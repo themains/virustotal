@@ -11,8 +11,7 @@ See the package options in \code{\link{virustotal}}.
 \seealso{
 Other rate limiting:
 \code{\link[=get_rate_limit_status]{get_rate_limit_status()}},
-\code{\link[=record_request]{record_request()}},
-\code{\link[=reset_rate_limit]{reset_rate_limit()}}
+\code{\link[=record_request]{record_request()}}
 }
 \concept{rate limiting}
 \keyword{internal}

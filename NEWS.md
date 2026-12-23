@@ -1,5 +1,8 @@
-# virustotal (development version)
+# virustotal 0.9.0
 
+* Retrieve submissions, operations, individual comments, recent community
+  comments and popular threat categories.
+* File and domain reports print missing counts as `NA` and preserve explicit zeros.
 * File, domain, IP, and URL reports accept vectors and optional cachem caches.
   Use `get_detection_summary()` and `get_engine_results()` to analyze saved
   responses locally. IP and URL reports now have their own response classes.

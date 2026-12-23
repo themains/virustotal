@@ -68,8 +68,8 @@ test_that("a URL report resolves its base64 identifier against the API", {
 test_that("comments come back as a list of comment objects", {
   local_key_for_replay()
   httptest2::with_mock_dir("_fixtures/comments", {
-    res <- get_domain_comments("google.com")
-    expect_type(res$data, "list")
+    response <- get_domain_comments("google.com")
+    expect_type(response$data, "list")
   })
 })
 

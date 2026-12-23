@@ -16,6 +16,9 @@ reference:
   - domain_report
   - ip_report
   - get_analysis
+  - get_submission
+  - get_operation
+  - get_threat_categories
   - wait_for_analysis
   - get_detection_summary
   - get_engine_results
@@ -32,6 +35,7 @@ reference:
 
 - title: Comments and votes
   contents:
+  - get_comment
   - matches("comments$")
   - matches("votes$")
 

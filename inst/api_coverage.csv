@@ -1,0 +1,86 @@
+family,operation,r_functions,reference
+IP addresses,Get an IP address report,get_ip_info; ip_report,https://docs.virustotal.com/reference/ip-info
+IP addresses,Request an IP address (re)scan,rescan_ip,https://docs.virustotal.com/reference/rescan-ip
+IP addresses,Get comments on an IP address,get_ip_comments,https://docs.virustotal.com/reference/ip-comments-get
+IP addresses,Add a comment to an IP address,post_ip_comments,https://docs.virustotal.com/reference/ip-comments-post
+IP addresses,Get objects related to an IP address,,https://docs.virustotal.com/reference/ip-relationships
+IP addresses,Get object descriptors related to an IP address,,https://docs.virustotal.com/reference/ip-relationships-ids
+IP addresses,Get votes on an IP address,get_ip_votes,https://docs.virustotal.com/reference/ip-votes
+IP addresses,Add a vote to an IP address,post_ip_votes,https://docs.virustotal.com/reference/ip-votes-post
+IP addresses,Get the technologies detected on an IP address,,https://docs.virustotal.com/reference/ip-scanning-technologies
+Ports & Services,Get a Port Info object,,https://docs.virustotal.com/reference/port-info
+Ports & Services,Get objects related to a Port Info,,https://docs.virustotal.com/reference/port-info-relationships
+Ports & Services,Get object descriptors related to a Port Info,,https://docs.virustotal.com/reference/port-info-relationships-ids
+Ports & Services,Get a Port Analysis object,,https://docs.virustotal.com/reference/port-analysis
+Ports & Services,Get objects related to a Port Analysis,,https://docs.virustotal.com/reference/port-analysis-relationships
+Ports & Services,Get object descriptors related to a Port Analysis,,https://docs.virustotal.com/reference/port-analysis-relationships-ids
+Domains & Resolutions,Get a domain report,domain_report; get_domain_info,https://docs.virustotal.com/reference/domain-info
+Domains & Resolutions,Request a domain (re)scan,rescan_domain,https://docs.virustotal.com/reference/domains-rescan
+Domains & Resolutions,Get comments on a domain,get_domain_comments,https://docs.virustotal.com/reference/domains-comments-get
+Domains & Resolutions,Add a comment to a domain,post_domain_comments,https://docs.virustotal.com/reference/domains-comments-post
+Domains & Resolutions,Get objects related to a domain,,https://docs.virustotal.com/reference/domains-relationships
+Domains & Resolutions,Get object descriptors related to a domain,get_domain_relationship,https://docs.virustotal.com/reference/domains-relationships-ids
+Domains & Resolutions,Get a DNS resolution object,,https://docs.virustotal.com/reference/get-resolution-by-id
+Domains & Resolutions,Get votes on a domain,get_domain_votes,https://docs.virustotal.com/reference/domains-votes-get
+Domains & Resolutions,Add a vote to a domain,post_domain_votes,https://docs.virustotal.com/reference/domain-votes-post
+Files,Upload a file,scan_file,https://docs.virustotal.com/reference/files-scan
+Files,Get a URL for uploading large files,get_file_upload_url,https://docs.virustotal.com/reference/files-upload-url
+Files,Get a file report,file_report,https://docs.virustotal.com/reference/file-info
+Files,Request a file rescan (re-analyze),rescan_file,https://docs.virustotal.com/reference/files-analyse
+Files,Get a file’s download URL,get_file_download_url,https://docs.virustotal.com/reference/files-download-url
+Files,Download a file,download_file,https://docs.virustotal.com/reference/files-download
+Files,Get comments on a file,get_file_comments,https://docs.virustotal.com/reference/files-comments-get
+Files,Add a comment to a file,post_file_comments,https://docs.virustotal.com/reference/files-comments-post
+Files,Get objects related to a file,,https://docs.virustotal.com/reference/files-relationships
+Files,Get object descriptors related to a file,get_file_relationships,https://docs.virustotal.com/reference/files-relationships-ids
+Files,Get a crowdsourced Sigma rule object,,https://docs.virustotal.com/reference/get-sigma-rules
+Files,Get a crowdsourced YARA ruleset,,https://docs.virustotal.com/reference/get-yara-rulesets
+Files,Get votes on a file,get_file_votes,https://docs.virustotal.com/reference/files-votes-get
+Files,Add a vote on a file,post_file_votes,https://docs.virustotal.com/reference/files-votes-post
+File Behaviors,Get a summary of all behavior reports for a file,get_file_behavior_summary,https://docs.virustotal.com/reference/file-all-behaviours-summary
+File Behaviors,Get a summary of all MITRE ATT&CK techniques observed in a file,get_file_behavior_mitre_trees,https://docs.virustotal.com/reference/get-a-summary-of-all-mitre-attck-techniques-observed-in-a-file
+File Behaviors,Get all behavior reports for a file,get_file_behaviors,https://docs.virustotal.com/reference/get-all-behavior-reports-for-a-file
+File Behaviors,Get a file behavior report from a sandbox,get_behavior_report,https://docs.virustotal.com/reference/get-file-behaviour-id
+File Behaviors,Get objects related to a behavior report,,https://docs.virustotal.com/reference/get-file-behaviours-relationship
+File Behaviors,Get object descriptors related to a behavior report,,https://docs.virustotal.com/reference/get-file-behaviours-relationship-descriptor
+File Behaviors,Get a detailed HTML behavior report,get_behavior_html,https://docs.virustotal.com/reference/get-file-behaviours-html
+File Behaviors,Get the EVTX file generated during a file’s behavior analysis,get_behavior_evtx,https://docs.virustotal.com/reference/get-file-behaviours-evtx
+File Behaviors,Get the PCAP file generated during a file’s behavior analysis,get_behavior_pcap,https://docs.virustotal.com/reference/get-file-behaviours-pcap
+File Behaviors,Get the memdump file generated during a file’s behavior analysis,get_behavior_memdump,https://docs.virustotal.com/reference/get-file-behaviours-memdump
+URLs,Scan URL,scan_url,https://docs.virustotal.com/reference/scan-url
+URLs,Get a URL report,url_report,https://docs.virustotal.com/reference/url-info
+URLs,Request a URL rescan (re-analyze),rescan_url,https://docs.virustotal.com/reference/urls-analyse
+URLs,Get comments on a URL,get_url_comments,https://docs.virustotal.com/reference/urls-comments-get
+URLs,Add a comment on a URL,post_url_comments,https://docs.virustotal.com/reference/urls-comments-post
+URLs,Get objects related to a URL,,https://docs.virustotal.com/reference/urls-relationships
+URLs,Get object descriptors related to a URL,get_url_relationships,https://docs.virustotal.com/reference/urls-relationships-ids
+URLs,Get votes on a URL,get_url_votes,https://docs.virustotal.com/reference/urls-votes-get
+URLs,Add a vote on a URL,post_url_votes,https://docs.virustotal.com/reference/urls-votes-post
+Comments,Get latest comments,get_comments,https://docs.virustotal.com/reference/get-comments
+Comments,Get a comment object,get_comment,https://docs.virustotal.com/reference/get-comment
+Comments,Delete a comment,,https://docs.virustotal.com/reference/comment-id-delete
+Comments,Get objects related to a comment,,https://docs.virustotal.com/reference/comments-relationships
+Comments,Get object descriptors related to a comment,,https://docs.virustotal.com/reference/comments-relationships-ids
+Comments,Add a vote to a comment,,https://docs.virustotal.com/reference/vote-comment
+"Analyses, Submissions & Operations",Get a URL / file analysis,get_analysis,https://docs.virustotal.com/reference/analysis
+"Analyses, Submissions & Operations",Get objects related to an analysis,,https://docs.virustotal.com/reference/analyses-get-objects
+"Analyses, Submissions & Operations",Get object descriptors related to an analysis,,https://docs.virustotal.com/reference/analyses-get-descriptors
+"Analyses, Submissions & Operations",Get a submission object,get_submission,https://docs.virustotal.com/reference/get-submission
+"Analyses, Submissions & Operations",Get an operation object,get_operation,https://docs.virustotal.com/reference/get-operations-id
+Attack Tactics,Get an attack tactic object,,https://docs.virustotal.com/reference/get-attack-tactics
+Attack Tactics,Get objects related to an attack tactic,,https://docs.virustotal.com/reference/get-attack-tactics-relationship
+Attack Tactics,Get object descriptors related to an attack tactic,,https://docs.virustotal.com/reference/get-attack-tactics-relationship-descriptor
+Attack Techniques,Get an attack technique object,,https://docs.virustotal.com/reference/get-attack-techniques
+Attack Techniques,Get objects related to an attack technique,,https://docs.virustotal.com/reference/get-attack-techniques-relationship
+Attack Techniques,Get object descriptors related to an attack technique,,https://docs.virustotal.com/reference/get-attack-techniques-relationship-descriptor
+Popular Threat Categories,Get a list of popular threat categories,get_threat_categories,https://docs.virustotal.com/reference/get-popular-threat-categories
+Code Insights,Analyse code blocks with Code Insights,,https://docs.virustotal.com/reference/analyse-binary
+Saved Searches,List Saved Searches,,https://docs.virustotal.com/reference/list-saved-searches
+Saved Searches,Get a Saved Search,,https://docs.virustotal.com/reference/get-saved-searches
+Saved Searches,Create a Saved Search,,https://docs.virustotal.com/reference/create-saved-searches
+Saved Searches,Share a Saved Search,,https://docs.virustotal.com/reference/share-saved-searches
+Saved Searches,Update a Saved Search,,https://docs.virustotal.com/reference/update-saved-searches
+Saved Searches,Delete a Saved Search,,https://docs.virustotal.com/reference/delete-saved-searches
+Saved Searches,Revoke access to a Saved Search,,https://docs.virustotal.com/reference/revoke-saved-searches-access
+Saved Searches,Get object descriptors related to a Saved Search,,https://docs.virustotal.com/reference/get-saved-searches-related-descriptors
+Saved Searches,Get objects related to a Saved Search,,https://docs.virustotal.com/reference/get-saved-searches-relationships

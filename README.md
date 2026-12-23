@@ -12,18 +12,30 @@ status](https://www.r-pkg.org/badges/version/virustotal)](https://cran.r-project
 ![Total CRAN
 downloads](https://cranlogs.r-pkg.org/badges/grand-total/virustotal)
 
-Use [VirusTotal](https://www.virustotal.com), a Google service that
-analyzes files and URLs for viruses, worms, trojans and other malware,
-categorizes the content hosted by a domain using a variety of prominent
-services, and provides passive DNS information, among other things.
+Look up a file hash, URL, domain or IP address in
+[VirusTotal](https://www.virustotal.com). Compare detection counts
+across reports or inspect individual engines. You can also submit files
+and URLs, check scan progress, read comments, and retrieve sandbox
+reports.
 
-The package covers the VirusTotal API v3: file, URL, domain and IP
-reports; scanning and rescanning; IoC relationships; sandbox behavior
-artifacts; comments and votes. Requests are paced to the public API’s
-4-per-minute allowance automatically, transient failures are retried
-honoring the server’s `Retry-After`, and API failures surface as typed R
-conditions you can `tryCatch` on. Files larger than 32 MiB use a
-single-use upload URL; these uploads are not automatically retried.
+### API coverage
+
+The installed coverage table maps the 85 entries in VirusTotal’s
+reputation and enrichment reference to R functions. A blank cell means
+there is no dedicated wrapper. Coverage refers to operations. Individual
+options and account permissions vary. Enterprise administration, private
+scanning, hunting and feeds fall outside this table. To inspect your
+installed version, run
+
+``` r
+coverage <- read.csv(system.file("api_coverage.csv", package = "virustotal"))
+subset(coverage, !nzchar(r_functions), select = c(family, operation))
+```
+
+The client allows four requests per rolling minute by default. It
+reports API failures as typed conditions. Files larger than 32 MiB use a
+single-use upload URL. The client never retries these uploads
+automatically.
 
 ### Installation
 
@@ -82,10 +94,9 @@ processes can spend part of your quota.
 
 ### Working with results
 
-In the development version, a vector of identifiers requests each
-distinct report once. The summary preserves input order and shows lookup
-failures in an `error` column. Both extractors work locally on the
-reports you already have.
+A vector of identifiers requests each distinct report once. The summary
+preserves input order and shows lookup failures in an `error` column.
+Both extractors work locally on the reports you already have.
 
 ``` r
 reports <- domain_report(c("example.org", "example.com"))

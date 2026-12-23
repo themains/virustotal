@@ -133,8 +133,8 @@ test_that("two asynchronous polls share the same rolling quota", {
   withr::defer(server$stop())
   local_mocked_bindings(vt_base_url = server$url("/api/v3"))
   withr::local_options(virustotal.throttle = TRUE, virustotal.requests_per_minute = 1)
-  reset_rate_limit()
-  withr::defer(reset_rate_limit())
+  init_rate_limit()
+  withr::defer(init_rate_limit())
   results <- new.env()
   later::with_temp_loop({
     first <- wait_for_analysis("first", async = TRUE, key = "test", timeout = 5)

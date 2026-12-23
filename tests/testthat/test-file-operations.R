@@ -157,8 +157,8 @@ test_that("binary downloads follow signed HTTPS locations without the API key", 
   signed <- "https://storage.example.com/p%2Fath?sig=a%2Fb&k=+&part=1&part=2"
   payload <- charToRaw("sample fixture")
   calls <- list()
-  reset_rate_limit()
-  withr::defer(reset_rate_limit())
+  init_rate_limit()
+  withr::defer(init_rate_limit())
   httr2::local_mocked_responses(function(req) {
     calls[[length(calls) + 1L]] <<- req
     if (length(calls) == 1L) return(httr2::response(302, headers = list(location = signed)))

@@ -116,10 +116,10 @@ test_that("ignored dots warn instead of vanishing", {
 
 test_that("authentication and permission errors retain distinct messages and HTTP details", {
   for (code in c(401L, 403L)) {
-    resp <- httr2::response(code)
-    error <- tryCatch(virustotal_check(resp), virustotal_auth_error = identity)
+    response <- httr2::response(code)
+    error <- tryCatch(virustotal_check(response), virustotal_auth_error = identity)
     expect_identical(error$status_code, code)
-    expect_identical(error$response, resp)
+    expect_identical(error$response, response)
     expect_match(conditionMessage(error), if (code == 401L) "API key" else "permission")
   }
 })

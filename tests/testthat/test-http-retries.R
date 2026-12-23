@@ -23,9 +23,9 @@ test_that("real HTTP retries recover and count every response", {
   local_mocked_bindings(vt_base_url = server$url("/api/v3"))
   withr::local_options(virustotal.max_tries = 2, virustotal.max_retry_wait = 0)
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = strrep("a", 64)))
-  withr::defer(reset_rate_limit())
+  withr::defer(init_rate_limit())
   for (mode in c("missing", "date")) {
-    reset_rate_limit()
+    init_rate_limit()
     result <- get_domain_info(mode)
     expect_equal(result$data$attempts, 2)
     expect_equal(get_rate_limit_status()$requests_used, 2)
@@ -43,10 +43,10 @@ test_that("exhausted retries and single attempts are counted without duplication
   withr::defer(server$stop())
   local_mocked_bindings(vt_base_url = server$url("/api/v3"))
   withr::local_envvar(c(VIRUSTOTAL_API_KEY = strrep("a", 64)))
-  withr::defer(reset_rate_limit())
+  withr::defer(init_rate_limit())
   for (attempts in c(1, 3)) {
     withr::local_options(virustotal.max_tries = attempts)
-    reset_rate_limit()
+    init_rate_limit()
     expect_error(get_domain_info("example.com"), class = "virustotal_rate_limit_error")
     expect_equal(get_rate_limit_status()$requests_used, attempts)
   }

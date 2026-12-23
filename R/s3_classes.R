@@ -123,26 +123,17 @@ print.virustotal_file_report <- function(x, ...) {
   NextMethod()
 
   if (!is.null(x$data$attributes)) {
-    attrs <- x$data$attributes
+    report_fields <- x$data$attributes
 
-    # Detection summary
-    if (!is.null(attrs$last_analysis_stats)) {
-      stats <- attrs$last_analysis_stats
-      cat("Detection Summary:\n")
-      cat(sprintf("  Malicious: %d\n", stats$malicious %||% 0))
-      cat(sprintf("  Suspicious: %d\n", stats$suspicious %||% 0))
-      cat(sprintf("  Undetected: %d\n", stats$undetected %||% 0))
-      cat(sprintf("  Harmless: %d\n", stats$harmless %||% 0))
-      cat("\n")
-    }
+    print_detection_counts(report_fields$last_analysis_stats, "Detection Summary")
 
     # File info
-    if (!is.null(attrs$size)) {
-      cat(sprintf("File Size: %s bytes\n", format(attrs$size, big.mark = ",")))
+    if (!is.null(report_fields$size)) {
+      cat(sprintf("File Size: %s bytes\n", format(report_fields$size, big.mark = ",")))
     }
 
-    if (!is.null(attrs$sha256)) {
-      cat(sprintf("SHA256: %s\n", attrs$sha256))
+    if (!is.null(report_fields$sha256)) {
+      cat(sprintf("SHA256: %s\n", report_fields$sha256))
     }
 
     cat("\n")
@@ -163,30 +154,21 @@ print.virustotal_domain_report <- function(x, ...) {
   NextMethod()
 
   if (!is.null(x$data$attributes)) {
-    attrs <- x$data$attributes
+    report_fields <- x$data$attributes
 
-    # Domain reputation
-    if (!is.null(attrs$last_analysis_stats)) {
-      stats <- attrs$last_analysis_stats
-      cat("Domain Reputation:\n")
-      cat(sprintf("  Malicious: %d\n", stats$malicious %||% 0))
-      cat(sprintf("  Suspicious: %d\n", stats$suspicious %||% 0))
-      cat(sprintf("  Undetected: %d\n", stats$undetected %||% 0))
-      cat(sprintf("  Harmless: %d\n", stats$harmless %||% 0))
-      cat("\n")
-    }
+    print_detection_counts(report_fields$last_analysis_stats, "Domain Reputation")
 
     # Categories. The API keys this field by vendor and stores the category
     # as the value, so the names are vendors -- printing them labeled
     # "Categories" reported "BitDefender, Sophos, ..." for a domain every
     # vendor agreed was a search engine.
-    if (!is.null(attrs$categories)) {
-      cats <- unique(unlist(attrs$categories, use.names = FALSE))
-      if (length(cats) > 0) {
-        shown <- cats[seq_len(min(5, length(cats)))]
+    if (!is.null(report_fields$categories)) {
+      categories <- unique(unlist(report_fields$categories, use.names = FALSE))
+      if (length(categories) > 0) {
+        shown <- categories[seq_len(min(5, length(categories)))]
         cat("Categories:", paste(shown, collapse = ", "))
-        if (length(cats) > 5) {
-          cat(sprintf(" ... and %d more", length(cats) - 5))
+        if (length(categories) > 5) {
+          cat(sprintf(" ... and %d more", length(categories) - 5))
         }
         cat("\n")
       }
@@ -232,4 +214,13 @@ summary.virustotal_response <- function(object, ...) {
 
 virustotal_url_report <- function(data) {
   structure(data, class = c("virustotal_url_report", "virustotal_response", "list"))
+}
+
+print_detection_counts <- function(counts, title) {
+  if (is.null(counts)) return(invisible(NULL))
+  cat(title, ":\n", sep = "")
+  for (category in c("malicious", "suspicious", "undetected", "harmless")) {
+    cat(sprintf("  %s: %d\n", toTitleCase(category), counts[[category]] %||% NA_integer_))
+  }
+  cat("\n")
 }

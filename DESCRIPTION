@@ -1,9 +1,9 @@
 Package: virustotal
 Title: R Client for the 'VirusTotal' API
-Version: 0.8.0
+Version: 0.9.0
 Authors@R: person("Gaurav", "Sood", email = "gsood07@gmail.com",
                   role = c("aut", "cre"))
-Description: Provides a comprehensive R interface to the 'VirusTotal' API v3.0
+Description: Provides an R interface to the 'VirusTotal' API v3.0
     <https://docs.virustotal.com/>, a Google service that analyzes files and
     URLs for viruses, worms, trojans and other malware. Features include
     file/URL scanning, domain categorization, passive DNS information, IP

@@ -19,8 +19,7 @@ outside the current minute. The daily count resets separately.
 \seealso{
 Other rate limiting:
 \code{\link[=get_rate_limit_status]{get_rate_limit_status()}},
-\code{\link{rate-limiting}},
-\code{\link[=reset_rate_limit]{reset_rate_limit()}}
+\code{\link{rate-limiting}}
 }
 \concept{rate limiting}
 \keyword{internal}

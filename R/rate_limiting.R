@@ -103,17 +103,6 @@ get_rate_limit_status <- function() {
   )
 }
 
-#' Reset the request log
-#'
-#' Clears all recorded request times. Useful for testing.
-#'
-#' @keywords internal
-#' @family rate limiting
-reset_rate_limit <- function() {
-  init_rate_limit()
-  invisible(TRUE)
-}
-
 quota_time <- function() as.numeric(Sys.time())
 
 quota_sleep <- function(seconds) Sys.sleep(seconds)

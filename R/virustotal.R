@@ -239,15 +239,17 @@ vt_post <- function(path, body = NULL, query = list(), key = vt_key(),
   http_request <- if (is.null(body)) {
     req_method(http_request, "POST")
   } else {
-    switch(encode,
-      json = req_body_json(http_request, body),
-      form = req_body_form(http_request, !!!body),
-      multipart = req_body_multipart(http_request, !!!body),
+    if (!test_string(encode) || !encode %in% c("json", "form", "multipart")) {
       stop(virustotal_validation_error(
         message = "encode must be one of 'json', 'form', 'multipart'",
         parameter = "encode",
         value = encode
       ))
+    }
+    switch(encode,
+      json = req_body_json(http_request, body),
+      form = req_body_form(http_request, !!!body),
+      multipart = req_body_multipart(http_request, !!!body)
     )
   }
   vt_body_json(vt_perform(http_request))

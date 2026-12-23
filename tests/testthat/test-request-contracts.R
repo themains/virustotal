@@ -42,8 +42,8 @@ test_that("all vote endpoints use the same named verdict", {
 
 test_that("the fifth request waits until the oldest request expires", {
   withr::local_options(virustotal.throttle = TRUE)
-  reset_rate_limit()
-  withr::defer(reset_rate_limit())
+  init_rate_limit()
+  withr::defer(init_rate_limit())
   now <- 100
   local_mocked_bindings(
     quota_time = function() now,
@@ -62,8 +62,8 @@ test_that("the fifth request waits until the oldest request expires", {
 
 test_that("daily allowance resets at midnight UTC independently of the minute", {
   withr::local_options(virustotal.throttle = TRUE)
-  reset_rate_limit()
-  withr::defer(reset_rate_limit())
+  init_rate_limit()
+  withr::defer(init_rate_limit())
   now <- 86399
   httr2::local_mocked_responses(function(req) stop("unexpected HTTP request"))
   local_mocked_bindings(quota_time = function() now)
@@ -80,8 +80,8 @@ test_that("daily allowance resets at midnight UTC independently of the minute", 
 })
 
 test_that("a retry after the fourth response waits for a slot", {
-  reset_rate_limit()
-  withr::defer(reset_rate_limit())
+  init_rate_limit()
+  withr::defer(init_rate_limit())
   withr::local_options(virustotal.throttle = TRUE, virustotal.max_tries = 2)
   .virustotal_state$requests <- c(55, 80, 90)
   local_mocked_bindings(
@@ -94,4 +94,14 @@ test_that("a retry after the fourth response waits for a slot", {
     }
   )
   vt_get("domains/example.org", key = "fake")
+})
+
+test_that("numeric positions cannot select an upload encoding", {
+  httr2::local_mocked_responses(function(req) stop("unexpected request"))
+  for (encoding in list(1L, 3, NA_character_, "unknown", c("form", "json"))) {
+    expect_error(
+      vt_post("urls", body = list(url = "https://example.org"), key = "fake", encode = encoding),
+      class = "virustotal_validation_error"
+    )
+  }
 })
