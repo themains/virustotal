@@ -33,8 +33,8 @@ behavior_report_path <- function(sandbox_id) {
   paste0("file_behaviours/", sandbox_id)
 }
 
-download_behavior_artifact <- function(sandbox_id, suffix, output_path, label, ...) {
+download_behavior_artifact <- function(sandbox_id, suffix, output_path, ...) {
   assert_character(sandbox_id, len = 1, any.missing = FALSE, min.chars = 1)
   path <- paste(behavior_report_path(sandbox_id), suffix, sep = "/")
-  download_bytes(path, output_path, paste(label, "saved to:"), ...)
+  download_bytes(path, output_path, ...)
 }

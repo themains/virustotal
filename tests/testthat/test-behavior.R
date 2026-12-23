@@ -118,7 +118,9 @@ test_that("binary artifacts preserve bytes in memory and on disk", {
     download <- get(paste0("get_behavior_", suffix))
     expect_identical(download("id", key = "fake"), payload)
     dest <- file.path(out, suffix)
-    expect_match(download("id", dest, key = "fake"), dest, fixed = TRUE)
+    saved <- withVisible(download("id", dest, key = "fake"))
+    expect_identical(saved$value, dest)
+    expect_false(saved$visible)
     expect_identical(readBin(dest, "raw", 10), payload)
   }
 })

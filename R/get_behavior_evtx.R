@@ -8,8 +8,8 @@
 #'   Configure requests with the package options
 #'   instead (see \code{\link{virustotal}}).
 #'
-#' @return A raw vector when `output_path` is omitted. Otherwise, a string
-#'   confirming where the file was saved.
+#' @return A raw vector when `output_path` is omitted. Otherwise, the supplied
+#'   path, returned invisibly after writing the file.
 #'
 #' @export
 #'
@@ -29,5 +29,5 @@
 #' )
 #' }
 get_behavior_evtx <- function(sandbox_id = NULL, output_path = NULL, ...) {
-  download_behavior_artifact(sandbox_id, "evtx", output_path, "EVTX file", ...)
+  download_behavior_artifact(sandbox_id, "evtx", output_path, ...)
 }

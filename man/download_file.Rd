@@ -16,8 +16,8 @@ Configure requests with the package options
 instead (see \code{\link{virustotal}}).}
 }
 \value{
-A raw vector when \code{output_path} is omitted. Otherwise, a string
-confirming where the file was saved.
+A raw vector when \code{output_path} is omitted. Otherwise, the supplied
+path, returned invisibly after writing the file.
 }
 \description{
 Download a file from VirusTotal
