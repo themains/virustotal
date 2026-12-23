@@ -1,5 +1,7 @@
 # virustotal 0.9.0
 
+* Reject fractional per-minute and daily request limits.
+
 * Retrieve submissions, operations, individual comments, recent community
   comments and popular threat categories.
 * File and domain reports print missing counts as `NA` and preserve explicit zeros.

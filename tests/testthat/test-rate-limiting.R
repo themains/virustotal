@@ -186,3 +186,14 @@ test_that("request logs retain only the current window", {
   record_request()
   expect_length(.virustotal_state$requests, 1)
 })
+
+test_that("near integers cannot relax a quota", {
+  init_rate_limit()
+  withr::defer(init_rate_limit())
+  for (limit in c(4 - 1e-9, 4 + 1e-9)) {
+    withr::local_options(virustotal.requests_per_minute = limit)
+    expect_error(get_rate_limit_status(), "requests_per_minute")
+    withr::local_options(virustotal.requests_per_minute = 4, virustotal.requests_per_day = limit)
+    expect_error(get_rate_limit_status(), "requests_per_day")
+  }
+})

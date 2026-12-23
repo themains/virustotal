@@ -79,8 +79,10 @@ get_rate_limit_status <- function() {
   window <- .virustotal_state$window_size
   limit <- getOption("virustotal.requests_per_minute", .virustotal_state$max_requests)
   daily <- getOption("virustotal.requests_per_day")
-  assert_count(limit, positive = TRUE, .var.name = "virustotal.requests_per_minute")
-  assert_count(daily, positive = TRUE, null.ok = TRUE, .var.name = "virustotal.requests_per_day")
+  assert_count(limit, positive = TRUE, tol = 0, .var.name = "virustotal.requests_per_minute")
+  assert_count(
+    daily, positive = TRUE, null.ok = TRUE, tol = 0, .var.name = "virustotal.requests_per_day"
+  )
 
   times <- .virustotal_state$requests
   active <- times[times > now - window]
