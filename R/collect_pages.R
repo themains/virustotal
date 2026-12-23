@@ -39,22 +39,26 @@ collect_pages <- function(path, kind, limit, cursor, max_results, simplify, ...,
     if (is.finite(remaining)) query$limit <- min(limit %||% 10L, remaining)
     page <- vt_get(path = path, query = query, ...)
     if (!length(pages)) response <- page
-    if (length(page$data) > remaining) {
+    items <- page$data %||% list()
+    # A one-to-one relationship returns a descriptor instead of an array.
+    if (all(c("type", "id") %in% names(items))) items <- list(items)
+    if (length(items) > remaining) {
       stop(virustotal_error("VirusTotal returned more rows than requested. Cannot resume safely."))
     }
-    pages[[length(pages) + 1L]] <- page$data %||% list()
-    remaining <- remaining - length(page$data)
+    pages[[length(pages) + 1L]] <- items
+    remaining <- remaining - length(items)
     cursor <- page$meta$cursor
     if (is.null(max_results) || remaining == 0 || is.null(cursor) || identical(cursor, "")) break
     assert_string(cursor, min.chars = 1)
     query$cursor <- cursor
   }
   if (length(pages) > 1L) {
-    response$data <- do.call(c, pages)
+    items <- do.call(c, pages)
+    response$data <- items
     response$meta$cursor <- cursor
     response$links[["next"]] <- page$links[["next"]]
   }
-  result <- if (simplify) collection_rows(response$data, kind) else response
+  result <- if (simplify) collection_rows(items, kind) else response
   attr(result, "pages_read") <- length(pages)
   if (!identical(cursor, "")) attr(result, "next_cursor") <- cursor
   result

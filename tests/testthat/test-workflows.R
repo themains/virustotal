@@ -182,3 +182,16 @@ test_that("all public collections support both simplification and resumable read
     expect_true(all(c("cursor", "max_results", "simplify") %in% names(formals(endpoint))))
   }
 })
+
+test_that("a single relationship descriptor counts as one row and stays intact in raw results", {
+  descriptor <- list(type = "domain", id = "example.org", links = list(self = "x"))
+  capture <- new_capture(list(data = descriptor))
+  use_capture(capture)
+  rows <- get_url_relationships("id", "network_location", simplify = TRUE)
+  expect_equal(nrow(rows), 1L)
+  expect_identical(rows$id, descriptor$id)
+  expect_identical(rows$type, descriptor$type)
+  raw <- get_url_relationships("id", "network_location", max_results = 1)
+  expect_identical(raw$data, descriptor)
+  expect_length(capture$calls, 2L)
+})
